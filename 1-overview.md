@@ -7,11 +7,13 @@ I want to develop a Chess Tournament Results App that allows users to view the r
 
 The user should also be able to view the profiles of these professional players that displays basic information, such as nationality, rating, a profile picture etc. More complex information can be considered, such as the results of the player's last 5 games in a Win/Draw/Loss format.
 
-There is also potential for implementing a chessboard for move replay that allows the user to see the moves on the chessboard as they happend in the game, but this may be too ambitious.
+There is also potential for implementing a chessboard for move replay that allows the user to see the moves on the chessboard as they happend in the game.
 
-There could also be potential for tracking games - sending a notification to the user when the game concludes, informing them who won or lost the game, or whether it was a draw.
+There is potential for tracking games - sending a notification to the user when the game concludes, informing them who won or lost the game, or whether it was a draw.
+
+A table displaying each player's name and their score can be considered.
 
 This app would be useful for chess players, or those interested in the highest level of chess games and tournaments.
 
-As a chess player, it would be convenient to have an app that is dedicated to results only, as apps that already perform this function, such as the Chess.com mobile app, require significant navigating through the application to access these results.
+As a chess player, it would be convenient to have an app that is dedicated to results, as apps that already perform this function, such as the Chess.com mobile app, require significant navigating to access these results.
 
