@@ -3,7 +3,7 @@
 
 Student ID: `23024404`
 
-#Functional Requirements
+# Functional Requirements
 
 1. The app should contain a home page.
 2. The home page should display a list of ongoing high-level tournaments.
