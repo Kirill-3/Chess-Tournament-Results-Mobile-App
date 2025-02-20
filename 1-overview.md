@@ -15,5 +15,7 @@ A table displaying each player's name and their score can be considered.
 
 This app would be useful for chess players, or those interested in the highest level of chess games and tournaments.
 
+This app solves a usability gap by providing a dedicated space with quick access to professional tournament results without distractions, whereas existing apps like Chess.com focus on a variety of features too.
+
 As a chess player, it would be convenient to have an app that is dedicated to results, as apps that already perform this function, such as the Chess.com mobile app, require significant navigating to access these results.
 
