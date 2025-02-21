@@ -35,7 +35,7 @@ Student ID: `23024404`
 
 1. Scalability - The app should be able to handle an increasing number of tournaments and player profiles over time.
 
-2. Reliability - Tournament results and player information should be updated in as close to real-time as possible.
+2. Reliability - Tournament results and player information should be updated in as close to real-time as possible - within 15 seconds of availability from the API.
 
 3. Compatability - The app should support various screen sizes (i.e. Android phones and tablets).
 
@@ -43,9 +43,9 @@ Student ID: `23024404`
 
 5. Maintainability - The codebase should be modular and well-documented with inline comments or KDocs where appropriate.
 
-6. Usability - User Interface should be easy to navigate.
+6. Usability - User Interface should be easy to navigate - perhaps follow Google's Material Design guidelines.
 
-7. Security - Secure API communications to protect user data such as IP addresses
+7. Security - Secure API communications to protect user data such as IP addresses - using HTTPS with encryption (TLS 1.2/1.3).
 
 
 
