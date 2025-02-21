@@ -3,19 +3,17 @@
 
 Student ID: `23024404`
 
-I want to develop a Chess Tournament Results App that allows users to view the results of high-level, professional chess games that occur in tournaments.
+I want to develop a Chess Tournament Results App that allows users to track results from high-level, professional chess tournaments.
 
-The user should also be able to view the profiles of these professional players that displays basic information, such as nationality, rating, a profile picture etc. More complex information can be considered, such as the results of the player's last 5 games in a Win/Draw/Loss format.
+Users should be able to view player profiles which display key information, such as nationality, rating, and profile pictures. More advanced statistics can be considered, such as the player's last 5 results in a Win/Draw/Loss format.
 
-There is also potential for implementing a chessboard for move replay that allows the user to see the moves on the chessboard as they happend in the game.
+A move replay feature could allow users to review games on a digital chessboard, replaying moves as they happened in the game.
 
-There is potential for tracking games - sending a notification to the user when the game concludes, informing them who won or lost the game, or whether it was a draw.
+Additionally, users may track ongoing games and receive notifications when a match concludes, informing them of the result.
 
-A table displaying each player's name and their score can be considered.
+A leaderboard should display tournament standings, player names, and scores to provide a quick overview of rankings.
 
-This app would be useful for chess players, or those interested in the highest level of chess games and tournaments.
+This app would be useful for intermediate/advanced chess players, who analyse high-level games for improvement, or simply those interested in following the sport.
 
-This app solves a usability gap by providing a dedicated space with quick access to professional tournament results without distractions, whereas existing apps like Chess.com focus on a variety of features too.
-
-As a chess player, it would be convenient to have an app that is dedicated to results, as apps that already perform this function, such as the Chess.com mobile app, require significant navigating to access these results.
+Unlike existing platforms like Chess.com and Lichess, which offer a range of broad features, this app focuses exclusively on professional tournament results, providing a distraction-free experience. It fills a usability gap by offering quick access to results, player stats, and game replays in one dedicated space.
 
