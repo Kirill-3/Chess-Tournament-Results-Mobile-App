@@ -7,7 +7,7 @@ Student ID: `23024404`
 
 1. The app should contain a home page.
 2. The home page should display a list of ongoing high-level tournaments.
-3. The home page should display a list of previous high-level tournaments (within reason e.g. from the start of 2025).
+3. The home page should display a list of previous high-level tournaments.
 4. The home page should allow selection of a specific tournament e.g. clicking on a tournament name.
 
 5. The user should be able to view the results of every game for every round of the tournament.
@@ -27,13 +27,12 @@ Student ID: `23024404`
 18. A player's profile should display the results of their last 5 matches in a win/loss/draw format.
 
 19. All pages should contain a navigation bar/navigation elements.
-20. Dark mode support for better usability.
 
 
 
 # Non-Functional Requirements
 
-1. Scalability - The app should be able to handle an increasing number of tournaments and player profiles over time.
+1. Scalability - The app should be able to handle an increasing number of tournaments and player profiles over time. About 10-15 major global tournaments occur each year, with 8-20 players each, so we probably want the app to be able to handle as many as 30 tournaments and a couple of hundred player profiles.
 
 2. Reliability - Tournament results and player information should be updated in as close to real-time as possible - within 15 seconds of availability from the API.
 
@@ -47,9 +46,13 @@ Student ID: `23024404`
 
 7. Security - Secure API communications to protect user data such as IP addresses - using HTTPS with encryption (TLS 1.2/1.3).
 
+8. Usability - Dark mode support can increase the user experience by reducing eye strain, improving battery life and can help the content to stand out.
+
+9. Usability/User Experience - The home page should only display previous high-level tournaments from a reasonable period (e.g. from the start of 2025)
 
 
-# Optional (If there is sufficient time...)
+
+# Optional Functional Requirements (If there is sufficient time)
 
 1. The app could allow users to replay games on a chessboard where the moves are displayed in sequence as they happend in the game.
     a. External library needed (Chessboard.js)?
