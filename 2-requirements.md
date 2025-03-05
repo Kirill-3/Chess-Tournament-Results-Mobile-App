@@ -64,3 +64,20 @@ Student ID: `23024404`
 3. Users should be able to search and filter for players (e.g. by name, country, and title) 
 
 4. Users should be able to search and filter for tournaments (e.g. by time format, year, and location)
+
+
+<!-- 
+
+An excellent list. I really appreciate the level of organisation here – made it easy for me to parse. I can imagine how this is going to look should it be implemented, and I think if you gave it someone else to implement you'd get something pretty close back.
+
+The 'tagging' of your NF requirements is good. I wonder if you could be even more specific here for some of them. In terms of scalability, what is going to be a good rule of thumb here? It's not going to need to scale to millions, right? What's the kind of limit you imagine, and where are the bottlenecks going to be? Otherwise I think your NF requirements are really well specified.
+
+Nice to see documented code. We can look at some scholarship marks for this, but note that it's not a requirement for the project to document code.
+
+Can you be clear that the optional ones are functional requirements please (at least I'd say they were)?
+
+In some places I think there is scope to further refine the separation between functional and non-functional could enforced a little more. For instance, I agree that displaying alist of previous tournaments if definitely a functional requirement, but I'd probably argue that the period that this shows is really a non-functional requirement (it could be a date, it could be a number, it's more about user experience than a particular functional demand). This can sometimes be arguable – is dark mode a functional or non-functional requirement? Personally I'd argue that it's the latter in that it has no influence on the core functions of the app. But I can see how it could be arguable!
+
+Happy building!
+
+-->
