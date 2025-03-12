@@ -4,18 +4,13 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.mob_dev_portfolio.R // Import your R file!
+import com.example.mob_dev_portfolio.R
 
-class MyAdapter(private val dataSet: List<String>) :
+class MyAdapter(private var dataSet: List<String>) :
     RecyclerView.Adapter<MyAdapter.ViewHolder>() {
-    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val textView: TextView
-        val cardView: CardView
 
-        init {
-            textView = view.findViewById(R.id.item_text_view)
-            cardView = view.findViewById(R.id.card_view) // Corrected line
-        }
+    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val textView: TextView = view.findViewById(R.id.item_text_view)
     }
 
     override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): ViewHolder {
@@ -30,4 +25,9 @@ class MyAdapter(private val dataSet: List<String>) :
     }
 
     override fun getItemCount() = dataSet.size
+
+    fun updateData(newData: List<String>) {
+        dataSet = newData
+        notifyDataSetChanged()
+    }
 }
