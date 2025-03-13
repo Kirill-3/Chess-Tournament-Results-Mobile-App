@@ -24,6 +24,14 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/item_text_view_location"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Tournament Dates"
+            android:textSize="16sp" />
+
+        <TextView
             android:id="@+id/item_text_view_dates"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -52,18 +52,21 @@ class HomeFragment : Fragment() {
         val userApi = GetRetrofitObject.getInstance().create(UserApiInterface::class.java)
 
         lifecycleScope.launch {
-            val result = userApi.getUserData()
-            if (result.isSuccessful && result.body() != null) {
-                val broadcastTop: BroadcastTop = result.body()!!
+                val result = userApi.getUserData()
+                if (result.isSuccessful && result.body() != null) {
+                    val broadcastTop: BroadcastTop = result.body()!!
 
-                val activeTournaments = broadcastTop.active?.map {
-                    TournamentInfo(it.tour.name, it.tour.dates)
+                    val activeTournaments = broadcastTop.active?.map { activeItem ->
+                        val tour = activeItem.tour
+                        run {
+                            val location = tour.info.location ?: "No Location"
+                            TournamentInfo(tour.name, tour.dates, location)
+                        }
+                    }
+                    if (activeTournaments != null) {
+                        viewAdapter.updateData(activeTournaments)
+                    }
                 }
-
-                if (activeTournaments != null) {
-                    viewAdapter.updateData(activeTournaments)
-                }
-            }
         }
     }
 

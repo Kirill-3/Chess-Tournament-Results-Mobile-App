@@ -17,8 +17,8 @@ class MyAdapter(private var dataSet: List<TournamentInfo>) :
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val textViewName: TextView = view.findViewById(R.id.item_text_view_name)
+        val textViewLocation: TextView = view.findViewById(R.id.item_text_view_location)
         val textViewDates: TextView = view.findViewById(R.id.item_text_view_dates)
-
     }
 
     override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): ViewHolder {
@@ -30,6 +30,7 @@ class MyAdapter(private var dataSet: List<TournamentInfo>) :
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
         val tournament = dataSet[position]
         viewHolder.textViewName.text = tournament.name
+        viewHolder.textViewLocation.text = tournament.location
         viewHolder.textViewDates.text = formatDates(tournament.dates)
     }
 
