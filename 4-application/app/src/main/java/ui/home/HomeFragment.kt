@@ -1,6 +1,6 @@
 package com.example.test.ui.home
 
-import MyAdapter
+import com.example.test.ui.home.MyAdapter
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.databinding.FragmentHomeBinding
 import com.example.test.ui.notifications.BroadcastTop
 import com.example.test.ui.notifications.GetRetrofitObject
+import com.example.test.ui.notifications.TournamentInfo
 import com.example.test.ui.notifications.UserApiInterface
 import kotlinx.coroutines.launch
 
@@ -22,11 +23,9 @@ class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private lateinit var recyclerView: RecyclerView
-    private lateinit var viewAdapter: MyAdapter // Use your custom MyAdapter
+    private lateinit var viewAdapter: MyAdapter
     private lateinit var viewManager: RecyclerView.LayoutManager
 
-    // This property is only valid between onCreateView and
-    // onDestroyView.
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -38,7 +37,7 @@ class HomeFragment : Fragment() {
         val root: View = binding.root
 
         viewManager = LinearLayoutManager(requireContext())
-        viewAdapter = MyAdapter(emptyList()) // Initialize with an empty list
+        viewAdapter = MyAdapter(emptyList())
 
         recyclerView = binding.myRecyclerView.apply {
             layoutManager = viewManager
@@ -53,24 +52,17 @@ class HomeFragment : Fragment() {
         val userApi = GetRetrofitObject.getInstance().create(UserApiInterface::class.java)
 
         lifecycleScope.launch {
-            try {
-                val result = userApi.getUserData()
-                if (result.isSuccessful && result.body() != null) {
-                    val broadcastTop: BroadcastTop = result.body()!!
-                    val activeList = broadcastTop.active
+            val result = userApi.getUserData()
+            if (result.isSuccessful && result.body() != null) {
+                val broadcastTop: BroadcastTop = result.body()!!
 
-
-                    val tourNames = activeList?.map { it.tour.name }
-
-                    if (tourNames != null) {
-                        viewAdapter.updateData(tourNames)
-                    }
-
-                } else {
-                    Log.e("API_ERROR", "Something went wrong! Code: ${result.code()}")
+                val activeTournaments = broadcastTop.active?.map {
+                    TournamentInfo(it.tour.name, it.tour.dates)
                 }
-            } catch (e: Exception) {
-                Log.e("API_ERROR", "Exception: ${e.message}")
+
+                if (activeTournaments != null) {
+                    viewAdapter.updateData(activeTournaments)
+                }
             }
         }
     }

@@ -45,6 +45,12 @@ data class RoundActive(
     val startsAt: Long
 )
 
+data class TournamentInfo(
+    val name: String,
+    val dates: List<Long>,
+    val location: String
+)
+
 // past object of the response
 
 data class Past(
