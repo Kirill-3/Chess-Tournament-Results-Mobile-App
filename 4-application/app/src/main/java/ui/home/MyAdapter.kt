@@ -12,19 +12,40 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class MyAdapter(private var dataSet: List<TournamentInfo>) :
-    RecyclerView.Adapter<MyAdapter.ViewHolder>() {
+class MyAdapter(
+    private var dataSet: List<TournamentInfo>,
+    private val listener: OnItemClickListener
+) : RecyclerView.Adapter<MyAdapter.ViewHolder>() {
 
-    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+    interface OnItemClickListener {
+        fun onItemClick(tournament: TournamentInfo)
+    }
+
+    class ViewHolder(
+        view: View,
+        private val listener: OnItemClickListener,
+        private val adapter: MyAdapter // Add the adapter parameter
+    ) : RecyclerView.ViewHolder(view) {
         val textViewName: TextView = view.findViewById(R.id.item_text_view_name)
         val textViewLocation: TextView = view.findViewById(R.id.item_text_view_location)
         val textViewDates: TextView = view.findViewById(R.id.item_text_view_dates)
+        val cardView: CardView = view.findViewById(R.id.card_view)
+
+        init {
+            cardView.setOnClickListener {
+                val position = adapterPosition
+                if (position != RecyclerView.NO_POSITION) {
+                    val tournament = adapter.dataSet[position]
+                    listener.onItemClick(tournament)
+                }
+            }
+        }
     }
 
     override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(viewGroup.context)
             .inflate(R.layout.item_view, viewGroup, false)
-        return ViewHolder(view)
+        return ViewHolder(view, listener, this) // Pass 'this' (the adapter)
     }
 
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {

@@ -10,8 +10,10 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.FragmentHomeBinding
 import com.example.test.ui.notifications.BroadcastTop
 import com.example.test.ui.notifications.GetRetrofitObject
@@ -19,7 +21,7 @@ import com.example.test.ui.notifications.TournamentInfo
 import com.example.test.ui.notifications.UserApiInterface
 import kotlinx.coroutines.launch
 
-class HomeFragment : Fragment() {
+class HomeFragment : Fragment(), MyAdapter.OnItemClickListener {
 
     private var _binding: FragmentHomeBinding? = null
     private lateinit var recyclerView: RecyclerView
@@ -37,7 +39,7 @@ class HomeFragment : Fragment() {
         val root: View = binding.root
 
         viewManager = LinearLayoutManager(requireContext())
-        viewAdapter = MyAdapter(emptyList())
+        viewAdapter = MyAdapter(emptyList(), this) // Pass 'this' as the listener
 
         recyclerView = binding.myRecyclerView.apply {
             layoutManager = viewManager
@@ -52,26 +54,39 @@ class HomeFragment : Fragment() {
         val userApi = GetRetrofitObject.getInstance().create(UserApiInterface::class.java)
 
         lifecycleScope.launch {
+            try {
                 val result = userApi.getUserData()
                 if (result.isSuccessful && result.body() != null) {
                     val broadcastTop: BroadcastTop = result.body()!!
 
-                    val activeTournaments = broadcastTop.active?.map { activeItem ->
+                    val activeTournaments = broadcastTop.active?.mapNotNull { activeItem ->
                         val tour = activeItem.tour
-                        run {
+                        if (tour != null && tour.info != null) {
                             val location = tour.info.location ?: "No Location"
                             TournamentInfo(tour.name, tour.dates, location)
+                        } else {
+                            null
                         }
-                    }
-                    if (activeTournaments != null) {
-                        viewAdapter.updateData(activeTournaments)
-                    }
+                    } ?: emptyList()
+
+                    viewAdapter.updateData(activeTournaments)
+
+                } else {
+                    Log.e("API_ERROR", "Something went wrong! Code: ${result.code()}")
                 }
+            } catch (e: Exception) {
+                Log.e("API_ERROR", "Exception: ${e.message}")
+            }
         }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    override fun onItemClick(tournament: TournamentInfo) {
+        Log.d("HomeFragment", "Clicked on tournament: ${tournament.name}")
+        findNavController().navigate(R.id.action_homeFragment_to_tournamentDetailFragment)
     }
 }
