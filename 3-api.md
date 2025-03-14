@@ -19,7 +19,7 @@ For persistent settings (namely dark mode and notification preferences), I am pl
 
 # Network
 
-Tournament data and details is currently retrieved from the Lichess API, using the _Retrofit_ library. The JSON data that is fetched from this API endpoint is parsed using _Retrofit's_ _converter-gson_ class. The _Retrofit_ library is the recommended way to accomplish this.
+Tournament data and details is currently retrieved from the Lichess API, using the _Retrofit_ library. The JSON data that is fetched from this API endpoint is parsed using _Retrofit's_ _converter-gson_ class by converting the JSON response data into Kotlin objects. The _Retrofit_ library is the recommended way to accomplish this.
 
 # Notifications
 
