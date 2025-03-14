@@ -7,9 +7,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.navArgs
 import com.example.mob_dev_portfolio.R
 
 class TournamentDetailsFragment : Fragment() {
+    private val args: TournamentDetailsFragmentArgs by navArgs()
     private lateinit var textTournamentId: TextView
 
 
@@ -17,12 +19,13 @@ class TournamentDetailsFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         val view = inflater.inflate(R.layout.fragment_tournament_detail, container, false)
-
         textTournamentId = view.findViewById(R.id.text_tournament_id)
 
-        textTournamentId.text = "Placeholder Tournament ID"
+        val tournamentId = args.tournamentId
+
+        textTournamentId.text = "Tournament ID: $tournamentId"
 
         return view
     }

@@ -31,6 +31,10 @@
     <fragment
         android:id="@+id/tournamentDetailFragment"
         android:name="com.example.test.ui.tournamentDetails.TournamentDetailsFragment"
-        android:label="TournamentDetailFragment" />
+        android:label="TournamentDetailFragment">
+        <argument
+            android:name="tournamentId"
+            app:argType="string" />
+    </fragment>
 
 </navigation>

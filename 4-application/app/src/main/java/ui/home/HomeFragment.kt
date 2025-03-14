@@ -39,7 +39,7 @@ class HomeFragment : Fragment(), MyAdapter.OnItemClickListener {
         val root: View = binding.root
 
         viewManager = LinearLayoutManager(requireContext())
-        viewAdapter = MyAdapter(emptyList(), this) // Pass 'this' as the listener
+        viewAdapter = MyAdapter(emptyList(), this)
 
         recyclerView = binding.myRecyclerView.apply {
             layoutManager = viewManager
@@ -54,29 +54,20 @@ class HomeFragment : Fragment(), MyAdapter.OnItemClickListener {
         val userApi = GetRetrofitObject.getInstance().create(UserApiInterface::class.java)
 
         lifecycleScope.launch {
-            try {
                 val result = userApi.getUserData()
                 if (result.isSuccessful && result.body() != null) {
                     val broadcastTop: BroadcastTop = result.body()!!
 
                     val activeTournaments = broadcastTop.active?.mapNotNull { activeItem ->
                         val tour = activeItem.tour
-                        if (tour != null && tour.info != null) {
+                        run {
                             val location = tour.info.location ?: "No Location"
-                            TournamentInfo(tour.name, tour.dates, location)
-                        } else {
-                            null
+                            TournamentInfo(tour.id, tour.name, tour.dates, location)
                         }
                     } ?: emptyList()
 
                     viewAdapter.updateData(activeTournaments)
-
-                } else {
-                    Log.e("API_ERROR", "Something went wrong! Code: ${result.code()}")
                 }
-            } catch (e: Exception) {
-                Log.e("API_ERROR", "Exception: ${e.message}")
-            }
         }
     }
 
@@ -86,7 +77,7 @@ class HomeFragment : Fragment(), MyAdapter.OnItemClickListener {
     }
 
     override fun onItemClick(tournament: TournamentInfo) {
-        Log.d("HomeFragment", "Clicked on tournament: ${tournament.name}")
-        findNavController().navigate(R.id.action_homeFragment_to_tournamentDetailFragment)
+        val action = HomeFragmentDirections.actionHomeFragmentToTournamentDetailFragment(tournament.id)
+        findNavController().navigate(action)
     }
 }

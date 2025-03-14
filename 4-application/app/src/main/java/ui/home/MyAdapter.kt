@@ -24,7 +24,7 @@ class MyAdapter(
     class ViewHolder(
         view: View,
         private val listener: OnItemClickListener,
-        private val adapter: MyAdapter // Add the adapter parameter
+        private val adapter: MyAdapter
     ) : RecyclerView.ViewHolder(view) {
         val textViewName: TextView = view.findViewById(R.id.item_text_view_name)
         val textViewLocation: TextView = view.findViewById(R.id.item_text_view_location)

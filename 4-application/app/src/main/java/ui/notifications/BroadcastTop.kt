@@ -46,6 +46,7 @@ data class RoundActive(
 )
 
 data class TournamentInfo(
+    val id: String,
     val name: String,
     val dates: List<Long>,
     val location: String
