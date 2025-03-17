@@ -12,4 +12,11 @@ interface UserApiInterface {
     @GET("broadcast/{tournamentId}")
     suspend fun getTournamentData(@Path("tournamentId") tournamentId: String) :
             Response<TournamentDataResponse>
+
+    @GET("/api/broadcast/{tournamentSlug}/{roundSlug}/{roundId}")
+    suspend fun getRoundGames(
+        @Path("tournamentSlug") tournamentSlug: String,
+        @Path("roundSlug") roundSlug: String,
+        @Path("roundId") roundId: String
+    ): Response<RoundGamesResponse>
 }

@@ -8,7 +8,9 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.example.mob_dev_portfolio.databinding.FragmentTournamentDetailBinding
+import com.example.test.ui.notifications.Game
 import com.example.test.ui.notifications.GetRetrofitObject
 import com.example.test.ui.notifications.RoundInfo
 import com.example.test.ui.notifications.UserApiInterface
@@ -21,6 +23,8 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener 
     private val args: TournamentDetailsFragmentArgs by navArgs()
     private lateinit var roundAdapter: RoundAdapter
     private var roundList: List<RoundInfo> = emptyList()
+    private val gameMap = mutableMapOf<String, List<Game>>()
+    private lateinit var swipeRefreshLayout: SwipeRefreshLayout
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -30,14 +34,18 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener 
         _binding = FragmentTournamentDetailBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
+        swipeRefreshLayout = binding.swipeRefreshLayout
         setupRecyclerView()
         loadTournamentDetails(args.tournamentId)
+        swipeRefreshLayout.setOnRefreshListener {
+            refreshData(args.tournamentId)
+        }
 
         return root
     }
 
     private fun setupRecyclerView() {
-        roundAdapter = RoundAdapter(roundList, this)
+        roundAdapter = RoundAdapter(roundList, this, gameMap)
         binding.roundRecyclerView.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = roundAdapter
@@ -47,19 +55,36 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener 
     private fun loadTournamentDetails(tournamentId: String) {
         val userApi = GetRetrofitObject.getInstance().create(UserApiInterface::class.java)
         lifecycleScope.launch {
-            val result = userApi.getTournamentData(tournamentId)
-            if (result.isSuccessful) {
-                if (result.body() != null) {
-                    val rounds: List<RoundInfo> = result.body()!!.rounds
-                    roundAdapter.updateData(rounds)
-
+            val tournamentResult = userApi.getTournamentData(tournamentId)
+            val tournament = tournamentResult.body()
+            if (tournament != null) {
+                roundList = tournament.rounds
+                roundAdapter.updateData(tournament.rounds)
+                tournament.rounds.forEach { round ->
+                    loadRoundGames(tournamentId, round, userApi)
                 }
             }
         }
     }
+    private fun refreshData(tournamentId: String) {
+        swipeRefreshLayout.isRefreshing = true
+        loadTournamentDetails(tournamentId)
+        swipeRefreshLayout.isRefreshing = false
+    }
+
+    private fun loadRoundGames(tournamentId: String, round: RoundInfo, userApi: UserApiInterface) {
+        lifecycleScope.launch {
+            val gameResult = userApi.getRoundGames(tournamentId, round.slug, round.id)
+            val roundGamesResponse = gameResult.body()
+            if (roundGamesResponse != null) {
+                gameMap[round.id] = roundGamesResponse.games
+                roundAdapter.notifyDataSetChanged()
+            }
+            swipeRefreshLayout.isRefreshing = false
+        }
+    }
 
     override fun onRoundClick(round: RoundInfo) {
-        // Handle button click (e.g., open round details)
     }
 
     override fun onDestroyView() {
