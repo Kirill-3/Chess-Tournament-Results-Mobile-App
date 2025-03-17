@@ -12,10 +12,10 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class MyAdapter(
+class HomeAdapter(
     private var dataSet: List<TournamentInfo>,
     private val listener: OnItemClickListener
-) : RecyclerView.Adapter<MyAdapter.ViewHolder>() {
+) : RecyclerView.Adapter<HomeAdapter.ViewHolder>() {
 
     interface OnItemClickListener {
         fun onItemClick(tournament: TournamentInfo)
@@ -24,7 +24,7 @@ class MyAdapter(
     class ViewHolder(
         view: View,
         private val listener: OnItemClickListener,
-        private val adapter: MyAdapter
+        private val adapter: HomeAdapter
     ) : RecyclerView.ViewHolder(view) {
         val textViewName: TextView = view.findViewById(R.id.item_text_view_name)
         val textViewLocation: TextView = view.findViewById(R.id.item_text_view_location)

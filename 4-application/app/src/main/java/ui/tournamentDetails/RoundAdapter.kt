@@ -1,5 +1,6 @@
 package com.example.test.ui.tournamentDetails
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,7 +10,7 @@ import com.example.mob_dev_portfolio.R
 import com.example.test.ui.notifications.RoundInfo
 
 class RoundAdapter(
-    private val roundList: List<RoundInfo>,
+    private var roundList: List<RoundInfo>,
     private val listener: OnRoundClickListener
 ) : RecyclerView.Adapter<RoundAdapter.RoundViewHolder>() {
 
@@ -35,5 +36,11 @@ class RoundAdapter(
         }
     }
 
-    override fun getItemCount() = roundList.size
+    override fun getItemCount(): Int {
+        return roundList.size
+    }
+    fun updateData(newRounds: List<RoundInfo>) {
+        roundList = newRounds
+        notifyDataSetChanged()
+    }
 }

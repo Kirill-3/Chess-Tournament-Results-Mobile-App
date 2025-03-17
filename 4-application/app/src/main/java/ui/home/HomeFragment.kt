@@ -1,14 +1,11 @@
 package com.example.test.ui.home
 
-import com.example.test.ui.home.MyAdapter
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -22,11 +19,11 @@ import com.example.test.ui.notifications.TournamentInfo
 import com.example.test.ui.notifications.UserApiInterface
 import kotlinx.coroutines.launch
 
-class HomeFragment : Fragment(), MyAdapter.OnItemClickListener {
+class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
 
     private var _binding: FragmentHomeBinding? = null
     private lateinit var recyclerView: RecyclerView
-    private lateinit var viewAdapter: MyAdapter
+    private lateinit var viewAdapter: HomeAdapter
     private lateinit var viewManager: RecyclerView.LayoutManager
     private lateinit var swipeRefreshLayout: SwipeRefreshLayout
 
@@ -48,7 +45,7 @@ class HomeFragment : Fragment(), MyAdapter.OnItemClickListener {
             loadTournaments()
         }
         viewManager = LinearLayoutManager(requireContext())
-        viewAdapter = MyAdapter(emptyList(), this)
+        viewAdapter = HomeAdapter(emptyList(), this)
 
         recyclerView = binding.myRecyclerView.apply {
             layoutManager = viewManager
