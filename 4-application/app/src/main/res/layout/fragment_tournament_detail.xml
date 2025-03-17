@@ -10,6 +10,9 @@
         android:id="@+id/roundRecyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:listitem="@layout/item_round"/>
+        tools:listitem="@layout/item_round"
+        android:paddingTop="40dp"
+        android:paddingBottom="80dp"
+        android:clipToPadding="false"/>
 
 </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
