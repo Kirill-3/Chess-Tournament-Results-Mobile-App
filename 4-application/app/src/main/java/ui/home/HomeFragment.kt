@@ -70,7 +70,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
                     val activeTournaments = broadcastTop.active?.map { activeItem ->
                         val tour = activeItem.tour
                         run {
-                            val location = tour.info.location ?: "Unknown Location"
+                            val location = tour.info.location ?: "Not Available"
                             TournamentInfo(tour.id, tour.name, tour.dates, location)
                         }
                     } ?: emptyList()

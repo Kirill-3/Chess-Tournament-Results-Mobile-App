@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tournamentNameTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tournament Name"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tournamentWebsiteTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Website: " />
+
+    <TextView
+        android:id="@+id/tournamentLocationTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Location: " />
+
+    <TextView
+        android:id="@+id/tournamentPlayersTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Players: " />
+
+    <TextView
+        android:id="@+id/tournamentTimeControlTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Time Control: " />
+
+    <TextView
+        android:id="@+id/tournamentFormatTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Format: " />
+</LinearLayout>

@@ -29,6 +29,7 @@ data class TourActive(
 
 data class InfoActive(
     val website: String,
+    val players: String,
     val location: String,
     val tc: String,
     val fideTc: String,
