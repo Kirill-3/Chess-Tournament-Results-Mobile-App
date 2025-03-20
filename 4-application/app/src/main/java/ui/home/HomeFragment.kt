@@ -30,7 +30,6 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
     private lateinit var viewAdapter: HomeAdapter
     private lateinit var viewManager: RecyclerView.LayoutManager
     private lateinit var swipeRefreshLayout: SwipeRefreshLayout
-    private lateinit var lastUpdatedTextView: TextView
 
     private val binding get() = _binding!!
 
@@ -42,22 +41,17 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
-        lastUpdatedTextView = root.findViewById(R.id.lastUpdatedTextView)
-        updateLastUpdatedTextView()
-
         swipeRefreshLayout = binding.swipeRefreshLayout
         swipeRefreshLayout.setOnRefreshListener {
             Log.d("HomeFragment", "Swipe Refresh Successful!")
             loadTournaments()
         }
         viewManager = LinearLayoutManager(requireContext())
-        viewAdapter = HomeAdapter(emptyList(), this)
-
+        viewAdapter = HomeAdapter(mutableListOf(), this, ::sendTextView)
         recyclerView = binding.myRecyclerView.apply {
             layoutManager = viewManager
             adapter = viewAdapter
         }
-
         loadTournaments()
         return root
     }
@@ -81,25 +75,22 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
                     } ?: emptyList()
 
                     viewAdapter.updateData(activeTournaments)
-                    updateLastUpdatedTextView()
 
-                } else {
-                    // Handle the case where the API call was not successful
-                    Log.e("HomeFragment", "API call failed: ${result.message()}")
                 }
-            } catch (e: Exception) {
-                // Handle any exceptions that occurred during the API call
-                Log.e("HomeFragment", "Error during API call: ${e.message}")
             } finally {
                 swipeRefreshLayout.isRefreshing = false
             }
         }
     }
 
-    private fun updateLastUpdatedTextView() {
+    fun sendTextView(textView: TextView){
+        updateLastUpdatedTextView(textView)
+    }
+
+    fun updateLastUpdatedTextView(textView: TextView) {
         val currentDateTime = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
         val updatedText = getString(R.string.last_updated, currentDateTime)
-        lastUpdatedTextView.text = updatedText
+        textView.text = updatedText
     }
 
     override fun onDestroyView() {

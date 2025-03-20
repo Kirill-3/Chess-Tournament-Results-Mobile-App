@@ -13,15 +13,26 @@ import java.util.Date
 import java.util.Locale
 
 class HomeAdapter(
-    private var dataSet: List<TournamentInfo>,
-    private val listener: OnItemClickListener
-) : RecyclerView.Adapter<HomeAdapter.ViewHolder>() {
+    private var dataSet: List<Any>, // Now can hold headers and TournamentInfo
+    private val listener: OnItemClickListener,
+    private val updateLastUpdatedTextView: (TextView) -> Unit
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     interface OnItemClickListener {
         fun onItemClick(tournament: TournamentInfo)
     }
 
-    class ViewHolder(
+    companion object {
+        private const val VIEW_TYPE_HEADER = 0
+        private const val VIEW_TYPE_ITEM = 1
+    }
+
+    class HeaderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val titleTextView: TextView = view.findViewById(R.id.tournamentsTitleTextView)
+        val lastUpdatedTextView: TextView = view.findViewById(R.id.lastUpdatedTextView)
+    }
+
+    class ItemViewHolder(
         view: View,
         private val listener: OnItemClickListener,
         private val adapter: HomeAdapter
@@ -35,30 +46,63 @@ class HomeAdapter(
             cardView.setOnClickListener {
                 val position = adapterPosition
                 if (position != RecyclerView.NO_POSITION) {
-                    val tournament = adapter.dataSet[position]
-                    listener.onItemClick(tournament)
+                    val item = adapter.dataSet[position]
+                    if (item is TournamentInfo) {
+                        listener.onItemClick(item)
+                    }
                 }
             }
         }
     }
 
-    override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(viewGroup.context)
-            .inflate(R.layout.item_view, viewGroup, false)
-        return ViewHolder(view, listener, this) // Pass 'this' (the adapter)
+    override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        return when (viewType) {
+            VIEW_TYPE_HEADER -> {
+                val view = LayoutInflater.from(viewGroup.context)
+                    .inflate(R.layout.header_view, viewGroup, false)
+                HeaderViewHolder(view)
+            }
+            VIEW_TYPE_ITEM -> {
+                val view = LayoutInflater.from(viewGroup.context)
+                    .inflate(R.layout.item_view, viewGroup, false)
+                ItemViewHolder(view, listener, this)
+            }
+            else -> throw IllegalArgumentException("Invalid view type")
+        }
     }
 
-    override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
-        val tournament = dataSet[position]
-        viewHolder.textViewName.text = tournament.name
-        viewHolder.textViewLocation.text = tournament.location
-        viewHolder.textViewDates.text = formatDates(tournament.dates)
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        when (holder.itemViewType) {
+            VIEW_TYPE_HEADER -> {
+                val headerHolder = holder as HeaderViewHolder
+                headerHolder.titleTextView.text = "List of Active Chess Tournaments"
+                updateLastUpdatedTextView(headerHolder.lastUpdatedTextView)
+            }
+            VIEW_TYPE_ITEM -> {
+                val itemHolder = holder as ItemViewHolder
+                val tournament = dataSet[position] as TournamentInfo
+                itemHolder.textViewName.text = tournament.name
+                itemHolder.textViewLocation.text = tournament.location
+                itemHolder.textViewDates.text = formatDates(tournament.dates)
+            }
+        }
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        return if (position == 0) {
+            VIEW_TYPE_HEADER
+        } else {
+            VIEW_TYPE_ITEM
+        }
     }
 
     override fun getItemCount() = dataSet.size
 
     fun updateData(newData: List<TournamentInfo>) {
-        dataSet = newData
+        val listWithHeader = mutableListOf<Any>()
+        listWithHeader.add(Any())
+        listWithHeader.addAll(newData)
+        dataSet = listWithHeader
         notifyDataSetChanged()
     }
 
