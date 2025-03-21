@@ -4,11 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.FragmentTournamentDetailBinding
 import com.example.test.ui.notifications.Game
 import com.example.test.ui.notifications.GetRetrofitObject
@@ -16,6 +18,9 @@ import com.example.test.ui.notifications.RoundInfo
 import com.example.test.ui.notifications.TourActive
 import com.example.test.ui.notifications.UserApiInterface
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener {
 
@@ -48,11 +53,23 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener 
     }
 
     private fun setupRecyclerView() {
-        roundAdapter = RoundAdapter(roundList, this, gameMap, tour)
+        roundAdapter = RoundAdapter(roundList, this, gameMap, tour, ::sendTextView)
         binding.roundRecyclerView.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = roundAdapter
         }
+    }
+
+    fun updateLastUpdatedTextView(textView: TextView) {
+        val currentDateTime = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(
+            Date()
+        )
+        val updatedText = getString(R.string.last_updated, currentDateTime)
+        textView.text = updatedText
+    }
+
+    fun sendTextView(textView: TextView){
+        updateLastUpdatedTextView(textView)
     }
 
     private fun loadTournamentDetails(tournamentId: String) {
@@ -100,6 +117,7 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener 
 
     override fun onRoundClick(round: RoundInfo) {
     }
+
 
     override fun onDestroyView() {
         super.onDestroyView()

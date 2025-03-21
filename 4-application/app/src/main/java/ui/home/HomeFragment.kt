@@ -31,6 +31,8 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
     private lateinit var viewManager: RecyclerView.LayoutManager
     private lateinit var swipeRefreshLayout: SwipeRefreshLayout
 
+
+
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -43,7 +45,6 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
 
         swipeRefreshLayout = binding.swipeRefreshLayout
         swipeRefreshLayout.setOnRefreshListener {
-            Log.d("HomeFragment", "Swipe Refresh Successful!")
             loadTournaments()
         }
         viewManager = LinearLayoutManager(requireContext())

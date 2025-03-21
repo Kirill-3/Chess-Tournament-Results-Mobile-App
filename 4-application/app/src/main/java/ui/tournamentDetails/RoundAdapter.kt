@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
@@ -15,7 +16,9 @@ class RoundAdapter(
     private var roundList: List<RoundInfo>,
     private val listener: OnRoundClickListener,
     private val gameMap: Map<String, List<Game>>,
-    private var tour: TourActive?
+    private var tour: TourActive?,
+    private val sendTextView: (TextView) -> Unit
+
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
@@ -55,6 +58,7 @@ class RoundAdapter(
             VIEW_TYPE_TOURNAMENT_DETAILS -> {
                 val tournamentDetailsViewHolder = holder as TournamentDetailsViewHolder
                 tour?.let { tournamentDetailsViewHolder.bind(it) }
+                sendTextView(tournamentDetailsViewHolder.lastUpdatedTextView)
             }
 
             VIEW_TYPE_ROUND -> {

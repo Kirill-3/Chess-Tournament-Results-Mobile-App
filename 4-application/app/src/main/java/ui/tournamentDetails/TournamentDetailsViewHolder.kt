@@ -8,6 +8,7 @@ import com.example.test.ui.notifications.TourActive
 
 class TournamentDetailsViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
     val tournamentNameTextView: TextView = itemView.findViewById(R.id.tournamentNameTextView)
+    val lastUpdatedTextView: TextView = itemView.findViewById(R.id.lastUpdatedTextView)
     val tournamentWebsiteTextView: TextView = itemView.findViewById(R.id.tournamentWebsiteTextView)
     val tournamentLocationTextView: TextView = itemView.findViewById(R.id.tournamentLocationTextView)
     val tournamentPlayersTextView: TextView = itemView.findViewById(R.id.tournamentPlayersTextView)

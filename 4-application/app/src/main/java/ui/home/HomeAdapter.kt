@@ -64,7 +64,7 @@ class HomeAdapter(
             }
             VIEW_TYPE_ITEM -> {
                 val view = LayoutInflater.from(viewGroup.context)
-                    .inflate(R.layout.item_view, viewGroup, false)
+                    .inflate(R.layout.item_home, viewGroup, false)
                 ItemViewHolder(view, listener, this)
             }
             else -> throw IllegalArgumentException("Invalid view type")
