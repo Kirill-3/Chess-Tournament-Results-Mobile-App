@@ -5,8 +5,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -48,6 +51,16 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener 
         swipeRefreshLayout.setOnRefreshListener {
             refreshData(args.tournamentId)
         }
+
+        (activity as AppCompatActivity).supportActionBar?.title = "Tournament Details"
+
+        val onBackPressedCallback = object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                findNavController().navigateUp()
+            }
+        }
+
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, onBackPressedCallback)
 
         return root
     }
@@ -117,7 +130,6 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener 
 
     override fun onRoundClick(round: RoundInfo) {
     }
-
 
     override fun onDestroyView() {
         super.onDestroyView()
