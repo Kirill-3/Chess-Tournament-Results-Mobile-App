@@ -1,7 +1,12 @@
 package com.example.test
 
+import android.content.Context
+import android.content.SharedPreferences
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
@@ -13,12 +18,16 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private lateinit var sharedPreferences: SharedPreferences
+    private val PREF_DARK_MODE = "dark_mode"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        sharedPreferences = getPreferences(Context.MODE_PRIVATE)
 
         val navView: BottomNavigationView = binding.navView
 
@@ -33,6 +42,44 @@ class MainActivity : AppCompatActivity() {
         setupActionBarWithNavController(navController, appBarConfiguration)
 
         navView.setupWithNavController(navController)
+
+        applyDarkMode(isDarkModeEnabled())
+    }
+
+    private fun isDarkModeEnabled(): Boolean {
+        return sharedPreferences.getBoolean(PREF_DARK_MODE, false)
+    }
+
+    private fun saveDarkModeState(isDarkModeEnabled: Boolean) {
+        val editor = sharedPreferences.edit()
+        editor.putBoolean(PREF_DARK_MODE, isDarkModeEnabled)
+        editor.apply()
+    }
+
+    private fun applyDarkMode(isDarkModeEnabled: Boolean) {
+        val mode = if (isDarkModeEnabled) {
+            AppCompatDelegate.MODE_NIGHT_YES
+        } else {
+            AppCompatDelegate.MODE_NIGHT_NO
+        }
+        AppCompatDelegate.setDefaultNightMode(mode)
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_main, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_dark_mode -> {
+                val currentDarkModeState = isDarkModeEnabled()
+                saveDarkModeState(!currentDarkModeState)
+                applyDarkMode(!currentDarkModeState)
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {

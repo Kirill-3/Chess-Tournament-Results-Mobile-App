@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FF9FA8DA</color> <!-- Lighter shade for Dark Mode -->
+    <color name="purple_500">#FF5C6BC0</color> <!-- Darker shade for Dark Mode -->
+    <color name="purple_700">#FF3949AB</color> <!-- Darker shade for Dark Mode -->
+    <color name="teal_200">#FF4DB6AC</color> <!-- Lighter shade for Dark Mode -->
+    <color name="teal_700">#FF00796B</color> <!-- Darker shade for Dark Mode -->
+    <color name="black">#FFFFFFFF</color><!-- Light color for text -->
+    <color name="white">#FF000000</color><!-- dark color for background -->
+</resources>
