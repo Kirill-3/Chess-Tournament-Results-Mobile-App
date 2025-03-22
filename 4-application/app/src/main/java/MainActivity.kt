@@ -35,9 +35,7 @@ class MainActivity : AppCompatActivity() {
 
         val navView: BottomNavigationView = binding.navView
 
-        // Get NavHostFragment
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment_activity_main) as NavHostFragment
-        // Get NavController
         val navController = navHostFragment.navController
 
         val appBarConfiguration = AppBarConfiguration(
@@ -50,23 +48,19 @@ class MainActivity : AppCompatActivity() {
 
         navView.setupWithNavController(navController)
 
-        // Apply dark mode on start
         applyDarkMode(isDarkModeEnabled())
     }
 
-    // Check the Dark mode state
     private fun isDarkModeEnabled(): Boolean {
         return sharedPreferences.getBoolean(PREF_DARK_MODE, false)
     }
 
-    // Save dark mode state (using SharedPreferences)
     private fun saveDarkModeState(isDarkModeEnabled: Boolean) {
         val editor = sharedPreferences.edit()
         editor.putBoolean(PREF_DARK_MODE, isDarkModeEnabled)
         editor.apply()
     }
 
-    // Apply the dark mode state
     private fun applyDarkMode(isDarkModeEnabled: Boolean) {
         val mode = if (isDarkModeEnabled) {
             AppCompatDelegate.MODE_NIGHT_YES
