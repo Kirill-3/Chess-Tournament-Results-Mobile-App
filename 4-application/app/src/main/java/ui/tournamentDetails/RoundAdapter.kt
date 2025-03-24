@@ -17,8 +17,8 @@ class RoundAdapter(
     private val listener: OnRoundClickListener,
     private val gameMap: Map<String, List<Game>>,
     private var tour: TourActive?,
-    private val sendTextView: (TextView) -> Unit
-
+    private val sendTextView: (TextView) -> Unit,
+    private val playerClickListener: OnPlayerClickListener
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
@@ -66,7 +66,7 @@ class RoundAdapter(
                 val currentRound = roundList[position - 1]
                 roundViewHolder.roundButton.text = currentRound.name
 
-                val gameAdapter = GameAdapter(gameMap[currentRound.id] ?: emptyList())
+                val gameAdapter = GameAdapter(gameMap[currentRound.id] ?: emptyList(), playerClickListener)
                 roundViewHolder.gamesRecyclerView.apply {
                     layoutManager = LinearLayoutManager(context)
                     adapter = gameAdapter
@@ -75,11 +75,6 @@ class RoundAdapter(
                 roundViewHolder.roundButton.setOnClickListener {
                     listener.onRoundClick(currentRound)
 
-                                /*
-                                Toggle mechanism:
-                                If the games list is hidden (View.GONE), then show it (View.VISIBLE).
-                                If the games list is visible (View.VISIBLE), then hide it (View.GONE).
-                                */
                     if (roundViewHolder.gamesRecyclerView.visibility == View.GONE) {
                         roundViewHolder.gamesRecyclerView.visibility = View.VISIBLE
                     } else {
@@ -91,7 +86,6 @@ class RoundAdapter(
     }
 
     override fun getItemCount(): Int {
-        // +1 for the tournament details header
         return roundList.size + 1
     }
 
@@ -102,11 +96,13 @@ class RoundAdapter(
             VIEW_TYPE_ROUND
         }
     }
+
     fun updateData(newRounds: List<RoundInfo>) {
         roundList = newRounds
         notifyDataSetChanged()
     }
-    fun updateTour(newTour: TourActive){
+
+    fun updateTour(newTour: TourActive) {
         tour = newTour
         notifyItemChanged(0)
     }

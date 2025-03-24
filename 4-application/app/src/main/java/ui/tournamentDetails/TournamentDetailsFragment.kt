@@ -25,7 +25,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener {
+class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener, OnPlayerClickListener { // Implement OnPlayerClickListener
 
     private var _binding: FragmentTournamentDetailBinding? = null
     private val binding get() = _binding!!
@@ -66,7 +66,7 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener 
     }
 
     private fun setupRecyclerView() {
-        roundAdapter = RoundAdapter(roundList, this, gameMap, tour, ::sendTextView)
+        roundAdapter = RoundAdapter(roundList, this, gameMap, tour, ::sendTextView, this) // Pass 'this' as the player click listener
         binding.roundRecyclerView.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = roundAdapter
@@ -129,6 +129,11 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener 
     }
 
     override fun onRoundClick(round: RoundInfo) {
+    }
+
+    override fun onPlayerClick(playerName: String) {
+        val action = TournamentDetailsFragmentDirections.actionTournamentDetailFragmentToPlayerFragment(playerName)
+        findNavController().navigate(action)
     }
 
     override fun onDestroyView() {
