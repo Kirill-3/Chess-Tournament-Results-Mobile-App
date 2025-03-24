@@ -1,0 +1,37 @@
+package com.example.test.ui.tournamentDetails
+
+import android.os.Bundle
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.example.mob_dev_portfolio.R
+import com.example.test.ui.notifications.Player
+
+
+class PlayerDetailsActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_player_details)
+
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        val player = intent.getParcelableExtra<Player>("player")
+
+        val playerNameTextView = findViewById<TextView>(R.id.playerNameTextView)
+        val playerFideRatingTextView = findViewById<TextView>(R.id.playerFideRatingTextView)
+        val playerFederationTextView = findViewById<TextView>(R.id.playerFederationTextView)
+        val playerTitleTextView = findViewById<TextView>(R.id.playerTitleTextView)
+
+        if (player != null) {
+            playerNameTextView.text = player.name
+            playerFideRatingTextView.text = "FIDE Rating: ${player.rating}"
+            playerFederationTextView.text = "Federation: ${player.fed}"
+            playerTitleTextView.text = "Title: ${player.title}"
+        }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        onBackPressedDispatcher.onBackPressed()
+        return true
+    }
+}

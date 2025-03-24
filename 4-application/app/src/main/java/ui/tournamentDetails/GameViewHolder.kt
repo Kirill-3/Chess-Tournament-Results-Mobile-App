@@ -4,13 +4,14 @@ import android.view.View
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
+import com.example.test.ui.notifications.Player
 
 class GameViewHolder(itemView: View, private val listener: OnPlayerClickListener) :
     RecyclerView.ViewHolder(itemView) {
     val gameNameTextView: TextView = itemView.findViewById(R.id.gameNameTextView)
     val gameResultTextView: TextView = itemView.findViewById(R.id.gameResultTextView)
     val gameResult: TextView = itemView.findViewById(R.id.gameResult)
-    lateinit var playerNames: List<String>
+    lateinit var playerNames: List<Player>
 
     init {
         gameNameTextView.setOnClickListener {

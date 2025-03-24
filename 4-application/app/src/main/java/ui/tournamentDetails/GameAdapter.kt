@@ -27,7 +27,7 @@ class GameAdapter(
 
         holder.gameNameTextView.text = player1
         holder.gameResultTextView.text = player2
-        holder.playerNames = currentGame.players.map { it.name }
+        holder.playerNames = currentGame.players
         holder.gameResult.text = currentGame.status
     }
 

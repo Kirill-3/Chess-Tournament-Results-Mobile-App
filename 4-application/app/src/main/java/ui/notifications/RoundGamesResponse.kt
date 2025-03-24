@@ -1,5 +1,8 @@
 package com.example.test.ui.notifications
 
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
+
 data class RoundGamesResponse(
     val round: Round,
     val tour: Tour,
@@ -55,6 +58,7 @@ data class Game(
     val status: String
 )
 
+@Parcelize
 data class Player(
     val name: String,
     val title: String,
@@ -62,4 +66,4 @@ data class Player(
     val fideId: Int,
     val fed: String,
     val clock: Int
-)
+) : Parcelable

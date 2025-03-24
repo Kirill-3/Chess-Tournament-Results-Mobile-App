@@ -1,5 +1,6 @@
 package com.example.test.ui.tournamentDetails
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -17,6 +18,7 @@ import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.FragmentTournamentDetailBinding
 import com.example.test.ui.notifications.Game
 import com.example.test.ui.notifications.GetRetrofitObject
+import com.example.test.ui.notifications.Player
 import com.example.test.ui.notifications.RoundInfo
 import com.example.test.ui.notifications.TourActive
 import com.example.test.ui.notifications.UserApiInterface
@@ -25,12 +27,13 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener, OnPlayerClickListener { // Implement OnPlayerClickListener
+class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener, OnPlayerClickListener {
 
     private var _binding: FragmentTournamentDetailBinding? = null
     private val binding get() = _binding!!
     private val args: TournamentDetailsFragmentArgs by navArgs()
     private lateinit var roundAdapter: RoundAdapter
+    private lateinit var gameAdapter: GameAdapter
     private var roundList: List<RoundInfo> = emptyList()
     private val gameMap = mutableMapOf<String, List<Game>>()
     private lateinit var swipeRefreshLayout: SwipeRefreshLayout
@@ -66,7 +69,7 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener,
     }
 
     private fun setupRecyclerView() {
-        roundAdapter = RoundAdapter(roundList, this, gameMap, tour, ::sendTextView, this) // Pass 'this' as the player click listener
+        roundAdapter = RoundAdapter(roundList, this, gameMap, tour, ::sendTextView, this)
         binding.roundRecyclerView.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = roundAdapter
@@ -131,9 +134,12 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener,
     override fun onRoundClick(round: RoundInfo) {
     }
 
-    override fun onPlayerClick(playerName: String) {
-        val action = TournamentDetailsFragmentDirections.actionTournamentDetailFragmentToPlayerFragment(playerName)
-        findNavController().navigate(action)
+    override fun onPlayerClick(player: Player) {
+        val intent = Intent(context, PlayerDetailsActivity::class.java)
+
+        intent.putExtra("player", player)
+
+        startActivity(intent)
     }
 
     override fun onDestroyView() {
