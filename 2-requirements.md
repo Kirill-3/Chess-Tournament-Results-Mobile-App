@@ -64,3 +64,22 @@ Student ID: `23024404`
 3. Users should be able to search and filter for players (e.g. by name, country, and title) 
 
 4. Users should be able to search and filter for tournaments (e.g. by time format, year, and location)
+
+<!--
+COMMENTS
+
+ I like the details provided in the requirements, and that each requirement is clear and pointing to one functionality that needs developer’s attention. I believe that a developer can easily convert these requirements to an app. 
+The functional requirements clearly outlines the functionality, but i was wondering how you will get the tournament results, are these actual tournaments or just some random tournaments? As you said you will provide high-level tournaments both ongoing and previous from where you will get data about these tournaments?
+Similarly how will you get profile information of players.
+Non functional requirements are clearly defined. 
+Additional optional requirements are good and i believe if you implement following requirements it will be good.
+
+Users should be able to search and filter for players (e.g. by name, country, and title)
+
+
+Users should be able to search and filter for tournaments (e.g. by time format, year, and location)
+The other two requirements can be looked into if you have sufficient time, yes you can use the external library if they move it quicker. Also, having a settings page is good and you can use web sockets. 
+
+Overall, the app requirements are well-defined. Well Done!
+
+-->
