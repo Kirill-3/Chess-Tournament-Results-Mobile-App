@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -30,8 +31,8 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
     private lateinit var viewAdapter: HomeAdapter
     private lateinit var viewManager: RecyclerView.LayoutManager
     private lateinit var swipeRefreshLayout: SwipeRefreshLayout
-
-
+    private lateinit var searchView: SearchView
+    private var originalTournamentList = mutableListOf<TournamentInfo>()
 
     private val binding get() = _binding!!
 
@@ -43,17 +44,34 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
+        searchView = binding.searchView
         swipeRefreshLayout = binding.swipeRefreshLayout
+        recyclerView = binding.myRecyclerView
+
         swipeRefreshLayout.setOnRefreshListener {
             loadTournaments()
         }
         viewManager = LinearLayoutManager(requireContext())
-        viewAdapter = HomeAdapter(mutableListOf(), this, ::sendTextView)
-        recyclerView = binding.myRecyclerView.apply {
+
+        viewAdapter = HomeAdapter(originalTournamentList,  mutableListOf<Any>(), this, ::sendTextView)
+
+        recyclerView.apply {
             layoutManager = viewManager
             adapter = viewAdapter
         }
         loadTournaments()
+
+        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                viewAdapter.searchQuery = query ?: ""
+                return true
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                viewAdapter.searchQuery = newText ?: ""
+                return true
+            }
+        })
         return root
     }
 
@@ -74,7 +92,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
                             TournamentInfo(tour.id, tour.name, tour.dates, location)
                         }
                     } ?: emptyList()
-
+                    originalTournamentList = activeTournaments.toMutableList()
                     viewAdapter.updateData(activeTournaments)
 
                 }
@@ -84,7 +102,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
         }
     }
 
-    fun sendTextView(textView: TextView){
+    fun sendTextView(textView: TextView) {
         updateLastUpdatedTextView(textView)
     }
 

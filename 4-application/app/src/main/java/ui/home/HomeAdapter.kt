@@ -11,9 +11,11 @@ import com.example.test.ui.notifications.TournamentInfo
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.Locale.filter
 
 class HomeAdapter(
-    private var dataSet: List<Any>, // Now can hold headers and TournamentInfo
+    private var originalDataSet: List<TournamentInfo>,
+    private var filteredDataSet: List<Any>,
     private val listener: OnItemClickListener,
     private val updateLastUpdatedTextView: (TextView) -> Unit
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -27,33 +29,11 @@ class HomeAdapter(
         private const val VIEW_TYPE_ITEM = 1
     }
 
-    class HeaderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val titleTextView: TextView = view.findViewById(R.id.tournamentsTitleTextView)
-        val lastUpdatedTextView: TextView = view.findViewById(R.id.lastUpdatedTextView)
-    }
-
-    class ItemViewHolder(
-        view: View,
-        private val listener: OnItemClickListener,
-        private val adapter: HomeAdapter
-    ) : RecyclerView.ViewHolder(view) {
-        val textViewName: TextView = view.findViewById(R.id.item_text_view_name)
-        val textViewLocation: TextView = view.findViewById(R.id.item_text_view_location)
-        val textViewDates: TextView = view.findViewById(R.id.item_text_view_dates)
-        val cardView: CardView = view.findViewById(R.id.card_view)
-
-        init {
-            cardView.setOnClickListener {
-                val position = adapterPosition
-                if (position != RecyclerView.NO_POSITION) {
-                    val item = adapter.dataSet[position]
-                    if (item is TournamentInfo) {
-                        listener.onItemClick(item)
-                    }
-                }
-            }
+    var searchQuery: String = ""
+        set(value) {
+            field = value
+            filter()
         }
-    }
 
     override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return when (viewType) {
@@ -80,7 +60,7 @@ class HomeAdapter(
             }
             VIEW_TYPE_ITEM -> {
                 val itemHolder = holder as ItemViewHolder
-                val tournament = dataSet[position] as TournamentInfo
+                val tournament = filteredDataSet[position] as TournamentInfo
                 itemHolder.textViewName.text = tournament.name
                 itemHolder.textViewLocation.text = tournament.location
                 itemHolder.textViewDates.text = formatDates(tournament.dates)
@@ -96,13 +76,29 @@ class HomeAdapter(
         }
     }
 
-    override fun getItemCount() = dataSet.size
-
+    override fun getItemCount() = filteredDataSet.size
+    fun getItem(position: Int): Any {
+        return filteredDataSet[position]
+    }
     fun updateData(newData: List<TournamentInfo>) {
-        val listWithHeader = mutableListOf<Any>()
-        listWithHeader.add(Any())
-        listWithHeader.addAll(newData)
-        dataSet = listWithHeader
+        originalDataSet = newData
+        filter()
+    }
+
+    private fun filter() {
+        val newList: MutableList<Any> = mutableListOf()
+        newList.add(Any())
+
+        if (searchQuery.isEmpty()) {
+            newList.addAll(originalDataSet)
+        } else {
+            newList.addAll(originalDataSet.filter { tournament ->
+                tournament.name.contains(searchQuery, ignoreCase = true) ||
+                        tournament.location.contains(searchQuery, ignoreCase = true)
+            })
+        }
+
+        filteredDataSet = newList
         notifyDataSetChanged()
     }
 
