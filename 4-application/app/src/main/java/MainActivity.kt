@@ -27,6 +27,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var sharedPreferences: SharedPreferences
     private val PREF_DARK_MODE = "dark_mode"
+    private var darkModeMenuItem: MenuItem? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,7 +62,6 @@ class MainActivity : AppCompatActivity() {
         setupActionBarWithNavController(navController, appBarConfiguration)
 
         navView.setupWithNavController(navController)
-
         applyDarkMode(isDarkModeEnabled())
     }
 
@@ -86,10 +86,15 @@ class MainActivity : AppCompatActivity() {
             AppCompatDelegate.MODE_NIGHT_NO
         }
         AppCompatDelegate.setDefaultNightMode(mode)
+
+        val icon = if (isDarkModeEnabled) R.drawable.ic_light_mode else R.drawable.ic_dark_mode
+        darkModeMenuItem?.icon = ContextCompat.getDrawable(this, icon)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
+        darkModeMenuItem = menu.findItem(R.id.action_dark_mode)
+        applyDarkMode(isDarkModeEnabled())
         return true
     }
 
