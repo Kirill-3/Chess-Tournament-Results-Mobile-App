@@ -38,12 +38,6 @@
         android:text="Location: " />
 
     <TextView
-        android:id="@+id/tournamentPlayersTextView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Players: " />
-
-    <TextView
         android:id="@+id/tournamentTimeControlTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

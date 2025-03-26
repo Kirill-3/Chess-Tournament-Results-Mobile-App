@@ -11,7 +11,6 @@ class TournamentDetailsViewHolder(itemView: View) : RecyclerView.ViewHolder(item
     val lastUpdatedTextView: TextView = itemView.findViewById(R.id.lastUpdatedTextView)
     val tournamentWebsiteTextView: TextView = itemView.findViewById(R.id.tournamentWebsiteTextView)
     val tournamentLocationTextView: TextView = itemView.findViewById(R.id.tournamentLocationTextView)
-    val tournamentPlayersTextView: TextView = itemView.findViewById(R.id.tournamentPlayersTextView)
     val tournamentTimeControlTextView: TextView = itemView.findViewById(R.id.tournamentTimeControlTextView)
     val tournamentFormatTextView: TextView = itemView.findViewById(R.id.tournamentFormatTextView)
 
@@ -19,7 +18,6 @@ class TournamentDetailsViewHolder(itemView: View) : RecyclerView.ViewHolder(item
         tournamentNameTextView.text = tour.name ?: "Not Available"
         tournamentWebsiteTextView.text = "Website: ${tour.info.website ?: "Not Available"}"
         tournamentLocationTextView.text = "Location: ${tour.info.location ?: "Not Available"}"
-        tournamentPlayersTextView.text = "Players: ${tour.info.players ?: "Not Available"}"
         tournamentTimeControlTextView.text = "Time Control: ${tour.info.tc ?: "Not Available"}"
         tournamentFormatTextView.text = "Format: ${tour.info.format ?: "Not Available"}"
     }
