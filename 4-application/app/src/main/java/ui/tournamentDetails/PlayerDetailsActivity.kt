@@ -1,11 +1,11 @@
 package com.example.test.ui.tournamentDetails
 
 import android.os.Bundle
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.mob_dev_portfolio.R
 import com.example.test.ui.notifications.Player
-
 
 class PlayerDetailsActivity : AppCompatActivity() {
 
@@ -13,7 +13,11 @@ class PlayerDetailsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_player_details)
 
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        val backButton = findViewById<ImageView>(R.id.backButton)
+        backButton.setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
 
         val player = intent.getParcelableExtra<Player>("player")
 
@@ -28,10 +32,5 @@ class PlayerDetailsActivity : AppCompatActivity() {
             playerFederationTextView.text = "Federation: ${player.fed}"
             playerTitleTextView.text = "Title: ${player.title}"
         }
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        onBackPressedDispatcher.onBackPressed()
-        return true
     }
 }
