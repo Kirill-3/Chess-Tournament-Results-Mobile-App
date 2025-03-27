@@ -44,9 +44,6 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
     private lateinit var swipeRefreshLayout: SwipeRefreshLayout
     private lateinit var searchView: SearchView
     private var originalTournamentList = mutableListOf<TournamentInfo>()
-    private var lastTournamentId: String? = null
-    private val CHANNEL_ID = "tournament_channel"
-    private val NOTIFICATION_ID = 1
 
     private val binding get() = _binding!!
 
@@ -67,7 +64,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
         }
         viewManager = LinearLayoutManager(requireContext())
 
-        viewAdapter = HomeAdapter(originalTournamentList, mutableListOf(), this, ::sendTextView)
+        viewAdapter = HomeAdapter(originalTournamentList, mutableListOf<Any>(), this, ::sendTextView)
 
         recyclerView.apply {
             layoutManager = viewManager
@@ -108,9 +105,9 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
             ActivityResultContracts.RequestPermission(),
         ) { isGranted: Boolean ->
             if (isGranted) {
-                Log.d("HomeFragment", "Notifications permission granted")
+                Log.d("HomeFragment", "Notifications permission granted (in fragment - informational)")
             } else {
-                Log.d("HomeFragment", "Notifications permission denied")
+                Log.d("HomeFragment", "Notifications permission denied (in fragment - informational)")
             }
         }
 
@@ -130,56 +127,12 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
                     } ?: emptyList()
                     originalTournamentList = activeTournaments.toMutableList()
                     viewAdapter.updateData(activeTournaments)
-
-                    val latestTournament = activeTournaments.firstOrNull()
-                    if (latestTournament != null && latestTournament.id != lastTournamentId) {
-                        lastTournamentId = latestTournament.id
-                        sendNewTournamentNotification(latestTournament)
-                    }
                 }
             } finally {
                 swipeRefreshLayout.isRefreshing = false
             }
         }
     }
-
-    private fun sendNewTournamentNotification(tournament: TournamentInfo) {
-        createNotificationChannel()
-        val builder = NotificationCompat.Builder(requireContext(), CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("New Tournament!")
-            .setContentText("${tournament.name} is starting soon!")
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setAutoCancel(true)
-
-        with(NotificationManagerCompat.from(requireContext())) {
-            if (ActivityCompat.checkSelfPermission(
-                    requireContext(),
-                    Manifest.permission.POST_NOTIFICATIONS
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                Log.d("HomeFragment", "Notification permission not granted")
-                return
-            }
-            notify(NOTIFICATION_ID, builder.build())
-        }
-    }
-
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val name = "Tournament Notifications"
-            val descriptionText = "Notifications for new tournaments"
-            val importance = NotificationManager.IMPORTANCE_HIGH
-            val channel = NotificationChannel(CHANNEL_ID, name, importance).apply {
-                description = descriptionText
-            }
-            val notificationManager: NotificationManager =
-                requireContext().getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            notificationManager.createNotificationChannel(channel)
-        }
-    }
-
-
 
     private fun sendTextView(textView: TextView) {
         updateLastUpdatedTextView(textView)

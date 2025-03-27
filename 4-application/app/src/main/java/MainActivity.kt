@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
@@ -20,6 +21,7 @@ import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.ActivityMainBinding
+import com.example.test.ui.home.TournamentNotificationService
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
@@ -63,6 +65,14 @@ class MainActivity : AppCompatActivity() {
 
         navView.setupWithNavController(navController)
         applyDarkMode(isDarkModeEnabled())
+
+        startTournamentNotificationService()
+    }
+
+    private fun startTournamentNotificationService() {
+        Log.d("MainActivity", "Starting TournamentNotificationService")  // Added log
+        val serviceIntent = Intent(this, TournamentNotificationService::class.java)
+        ContextCompat.startForegroundService(this, serviceIntent)
     }
 
     private fun showMessage(message: String) {
