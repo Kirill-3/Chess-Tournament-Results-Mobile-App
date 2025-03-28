@@ -1,11 +1,11 @@
 package com.example.test
 
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
@@ -19,10 +19,17 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
+import androidx.work.Constraints
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
 import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.ActivityMainBinding
-import com.example.test.ui.home.TournamentNotificationService
+import com.example.test.ui.home.TournamentCheckWorker
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import java.util.concurrent.TimeUnit
 
 class MainActivity : AppCompatActivity() {
 
@@ -66,13 +73,52 @@ class MainActivity : AppCompatActivity() {
         navView.setupWithNavController(navController)
         applyDarkMode(isDarkModeEnabled())
 
-        startTournamentNotificationService()
+        // Uncomment to demonstrate that notifications work
+        /*Handler(Looper.getMainLooper()).postDelayed({
+            enqueueTestWork()
+        }, 5000)*/
+
+        // Comment this out to disable periodic checking
+        startTournamentCheckWork()
     }
 
-    private fun startTournamentNotificationService() {
-        Log.d("MainActivity", "Starting TournamentNotificationService")  // Added log
-        val serviceIntent = Intent(this, TournamentNotificationService::class.java)
-        ContextCompat.startForegroundService(this, serviceIntent)
+    private fun startTournamentCheckWork() {
+        Log.d("MainActivity", "Starting Tournament Check Work")
+
+        val constraints = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .build()
+
+        val tournamentCheckRequest = PeriodicWorkRequestBuilder<TournamentCheckWorker>(
+            repeatInterval = 15,
+            repeatIntervalTimeUnit = TimeUnit.MINUTES
+        )
+            .setConstraints(constraints)
+            .build()
+
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+            "tournament_check_work",
+            ExistingPeriodicWorkPolicy.KEEP,
+            tournamentCheckRequest
+        )
+    }
+
+    private fun enqueueTestWork() {
+        Log.d("MainActivity", "Enqueuing OneTimeWorkRequest for test")
+        val constraints = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .build()
+
+        val testWorkRequest = OneTimeWorkRequestBuilder<TournamentCheckWorker>()
+            .setConstraints(constraints)
+            .build()
+
+        WorkManager.getInstance(this).enqueue(testWorkRequest)
+
+
+        Handler(Looper.getMainLooper()).postDelayed({
+            enqueueTestWork()
+        }, TimeUnit.SECONDS.toMillis(10))
     }
 
     private fun showMessage(message: String) {

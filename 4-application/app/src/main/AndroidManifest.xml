@@ -33,7 +33,7 @@
         </activity>
 
         <service
-            android:name="com.example.test.ui.home.TournamentNotificationService"
+            android:name="com.example.test.ui.home.TournamentCheckWorker"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="dataSync"
