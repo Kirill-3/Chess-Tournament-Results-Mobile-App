@@ -30,7 +30,7 @@ class PlayerDetailsActivity : AppCompatActivity() {
             playerNameTextView.text = player.name
             playerFideRatingTextView.text = "FIDE Rating: ${player.rating}"
             playerFederationTextView.text = "Federation: ${player.fed}"
-            playerTitleTextView.text = "Title: ${player.title}"
+            playerTitleTextView.text = "Title: ${player.title ?: "Untitled"}"
         }
     }
 }

@@ -61,7 +61,7 @@ data class Game(
 @Parcelize
 data class Player(
     val name: String,
-    val title: String,
+    val title: String?,
     val rating: Int,
     val fideId: Int,
     val fed: String,
