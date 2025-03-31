@@ -1,4 +1,4 @@
-package com.example.test.ui.dashboard
+package com.example.test.ui.settings
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData

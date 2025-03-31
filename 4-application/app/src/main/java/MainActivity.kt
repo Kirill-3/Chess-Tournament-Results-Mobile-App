@@ -37,6 +37,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var sharedPreferences: SharedPreferences
     private val PREF_DARK_MODE = "dark_mode"
     private var darkModeMenuItem: MenuItem? = null
+    private val NOTIFICATIONS_ENABLED_KEY = "notifications_enabled"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,15 +75,23 @@ class MainActivity : AppCompatActivity() {
         applyDarkMode(isDarkModeEnabled())
 
         // Uncomment to demonstrate that notifications work
-        /*Handler(Looper.getMainLooper()).postDelayed({
+       /* Handler(Looper.getMainLooper()).postDelayed({
             enqueueTestWork()
         }, 5000)*/
 
         // Comment this out to disable periodic checking
-        startTournamentCheckWork()
+        if (areNotificationsEnabled()) {
+            startTournamentCheckWork()
+        } else {
+            Log.d("MainActivity", "Notifications disabled on startup, not scheduling work.")
+        }
+    }
+    private fun areNotificationsEnabled(): Boolean {
+        return getSharedPreferences("SettingsPrefs", Context.MODE_PRIVATE)
+            .getBoolean(NOTIFICATIONS_ENABLED_KEY, false)
     }
 
-    private fun startTournamentCheckWork() {
+    fun startTournamentCheckWork() {
         Log.d("MainActivity", "Starting Tournament Check Work")
 
         val constraints = Constraints.Builder()

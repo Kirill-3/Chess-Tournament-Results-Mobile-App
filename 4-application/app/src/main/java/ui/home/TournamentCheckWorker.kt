@@ -43,6 +43,7 @@ class TournamentCheckWorker(appContext: Context, workerParams: WorkerParameters)
 
         delay(2000)
 
+        // For debugging:
         val fakeTournament = TournamentInfo(
             id = "test_tournament_a3",
             name = "Test Tournament",
@@ -98,7 +99,7 @@ class TournamentCheckWorker(appContext: Context, workerParams: WorkerParameters)
             Result.failure()
         }
 
-        // Test Code:
+        // To test this functionality:
         /*return if (fakeTournament.id != lastTournamentId) {
             Log.d("TournamentCheckWorker", "New tournament detected: ${fakeTournament.name}")
 
