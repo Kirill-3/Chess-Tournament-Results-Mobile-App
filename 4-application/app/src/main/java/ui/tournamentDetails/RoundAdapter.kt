@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
@@ -88,10 +89,11 @@ class RoundAdapter(
                 roundViewHolder.roundButton.setOnClickListener {
                     listener.onRoundClick(currentRound)
 
-                    if (roundViewHolder.gamesRecyclerView.visibility == View.GONE) {
-                        roundViewHolder.gamesRecyclerView.visibility = View.VISIBLE
+                    if (games.isEmpty()) {
+                        Toast.makeText(roundViewHolder.itemView.context, "Round has not started", Toast.LENGTH_SHORT).show()
                     } else {
-                        roundViewHolder.gamesRecyclerView.visibility = View.GONE
+                        roundViewHolder.gamesRecyclerView.visibility =
+                            if (roundViewHolder.gamesRecyclerView.visibility == View.GONE) View.VISIBLE else View.GONE
                     }
                 }
             }
