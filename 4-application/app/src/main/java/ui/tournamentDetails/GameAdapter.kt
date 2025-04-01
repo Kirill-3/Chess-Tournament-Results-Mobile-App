@@ -26,16 +26,18 @@ class GameAdapter(
 
     override fun onBindViewHolder(holder: GameViewHolder, position: Int) {
         val currentGame = gameList[position]
-        val parts = currentGame.name.split("-")
 
-        val player1 = parts.getOrNull(0)?.trim()?.split(" ")?.joinToString(" ") ?: ""
-        val player2 = parts.getOrNull(1)?.trim()?.split(" ")?.joinToString(" ") ?: ""
+        val matchResult = Regex("^(.*) - (.*)$").find(currentGame.name)
 
-        holder.gameNameTextView.text = player1
-        holder.gameResultTextView.text = player2
+        val player1Full = matchResult?.groupValues?.getOrNull(1)?.trim() ?: "Unknown"
+        val player2Full = matchResult?.groupValues?.getOrNull(2)?.trim() ?: "Unknown"
+
+        holder.gameNameTextView.text = player1Full
+        holder.gameResultTextView.text = player2Full
         holder.playerNames = currentGame.players
         holder.gameResult.text = currentGame.status
     }
+
 
     override fun getItemCount(): Int {
         return gameList.size
