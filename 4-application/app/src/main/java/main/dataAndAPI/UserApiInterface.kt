@@ -1,4 +1,4 @@
-package com.example.test.ui.notifications
+package com.example.test.main.dataAndAPI
 
 import retrofit2.Response
 import retrofit2.http.GET

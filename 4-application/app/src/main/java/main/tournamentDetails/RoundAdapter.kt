@@ -1,6 +1,5 @@
-package com.example.test.ui.tournamentDetails
+package com.example.test.main.tournamentDetails
 
-import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,9 +9,9 @@ import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
-import com.example.test.ui.notifications.Game
-import com.example.test.ui.notifications.RoundInfo
-import com.example.test.ui.notifications.TourActive
+import com.example.test.main.dataAndAPI.Game
+import com.example.test.main.dataAndAPI.RoundInfo
+import com.example.test.main.dataAndAPI.TourActive
 
 /**
  * Adapter for displaying rounds in a tournament along with game details.

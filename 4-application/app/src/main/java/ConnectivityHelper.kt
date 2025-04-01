@@ -5,6 +5,9 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.provider.Settings
 
+/**
+ * Utility object that provides helper methods to check network connectivity and airplane mode status.
+ **/
 object ConnectivityHelper {
     fun isInternetAvailable(context: Context): Boolean {
         val connectivityManager =

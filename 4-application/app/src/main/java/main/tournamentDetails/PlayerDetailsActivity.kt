@@ -1,11 +1,11 @@
-package com.example.test.ui.tournamentDetails
+package com.example.test.main.tournamentDetails
 
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.mob_dev_portfolio.R
-import com.example.test.ui.notifications.Player
+import com.example.test.main.dataAndAPI.Player
 
 /**
  * Activity that displays detailed information about a chess player.

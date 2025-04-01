@@ -1,4 +1,4 @@
-package com.example.test.ui.tournamentDetails
+package com.example.test.main.tournamentDetails
 
 import android.content.Intent
 import android.os.Bundle
@@ -16,12 +16,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.FragmentTournamentDetailBinding
-import com.example.test.ui.notifications.Game
-import com.example.test.ui.notifications.GetRetrofitObject
-import com.example.test.ui.notifications.Player
-import com.example.test.ui.notifications.RoundInfo
-import com.example.test.ui.notifications.TourActive
-import com.example.test.ui.notifications.UserApiInterface
+import com.example.test.main.dataAndAPI.Game
+import com.example.test.main.dataAndAPI.GetRetrofitObject
+import com.example.test.main.dataAndAPI.Player
+import com.example.test.main.dataAndAPI.RoundInfo
+import com.example.test.main.dataAndAPI.TourActive
+import com.example.test.main.dataAndAPI.UserApiInterface
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -31,7 +31,8 @@ import java.util.Locale
  * Fragment that displays the details of a tournament, including rounds and games.
  * Allows users to refresh data and navigate between rounds and player details.
  */
-class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener, OnPlayerClickListener {
+class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener,
+    OnPlayerClickListener {
 
     private var _binding: FragmentTournamentDetailBinding? = null
     private val binding get() = _binding!!

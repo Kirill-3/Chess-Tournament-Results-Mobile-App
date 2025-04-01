@@ -1,4 +1,4 @@
-package com.example.test.ui.home
+package com.example.test.main.home
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -20,10 +20,10 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.FragmentHomeBinding
-import com.example.test.ui.notifications.BroadcastTop
-import com.example.test.ui.notifications.GetRetrofitObject
-import com.example.test.ui.notifications.TournamentInfo
-import com.example.test.ui.notifications.UserApiInterface
+import com.example.test.main.dataAndAPI.BroadcastTop
+import com.example.test.main.dataAndAPI.GetRetrofitObject
+import com.example.test.main.dataAndAPI.TournamentInfo
+import com.example.test.main.dataAndAPI.UserApiInterface
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date

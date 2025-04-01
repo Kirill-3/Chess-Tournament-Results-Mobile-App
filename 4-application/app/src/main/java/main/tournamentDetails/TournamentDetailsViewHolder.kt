@@ -1,10 +1,10 @@
-package com.example.test.ui.tournamentDetails
+package com.example.test.main.tournamentDetails
 
 import android.view.View
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
-import com.example.test.ui.notifications.TourActive
+import com.example.test.main.dataAndAPI.TourActive
 
 /**
  * ViewHolder class for displaying tournament details within a RecyclerView.

@@ -1,4 +1,4 @@
-package com.example.test.ui.notifications
+package com.example.test.main.dataAndAPI
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize

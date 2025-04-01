@@ -1,8 +1,5 @@
 package com.example.test
 
-import android.content.Context
-import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -14,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
@@ -27,17 +25,25 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.ActivityMainBinding
-import com.example.test.ui.home.TournamentCheckWorker
+import com.example.test.main.home.TournamentCheckWorker
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import java.util.concurrent.TimeUnit
 
+/**
+ * Main activity for the application, responsible for initializing UI components,
+ * handling navigation, and managing user preferences such as dark mode and notifications.
+ *
+ * - Uses Jetpack Navigation for fragment transitions.
+ * - Utilizes Jetpack DataStore for persisting user settings.
+ * - Implements WorkManager to schedule periodic background tasks.
+ **/
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private lateinit var sharedPreferences: SharedPreferences
-    private val PREF_DARK_MODE = "dark_mode"
     private var darkModeMenuItem: MenuItem? = null
-    private val NOTIFICATIONS_ENABLED_KEY = "notifications_enabled"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,8 +53,6 @@ class MainActivity : AppCompatActivity() {
         setSupportActionBar(binding.toolbar)
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
-        sharedPreferences = getPreferences(Context.MODE_PRIVATE)
-
         val navView: BottomNavigationView = binding.navView
 
         val navHostFragment =
@@ -56,9 +60,7 @@ class MainActivity : AppCompatActivity() {
         val navController = navHostFragment.navController
 
         val appBarConfiguration = AppBarConfiguration(
-            setOf(
-                R.id.navigation_home, R.id.navigation_settings
-            )
+            setOf(R.id.navigation_home, R.id.navigation_settings)
         )
 
         if (!ConnectivityHelper.isInternetAvailable(this)) {
@@ -70,25 +72,23 @@ class MainActivity : AppCompatActivity() {
         }
 
         setupActionBarWithNavController(navController, appBarConfiguration)
-
         navView.setupWithNavController(navController)
-        applyDarkMode(isDarkModeEnabled())
 
-        // Uncomment to demonstrate that notifications work
-       /* Handler(Looper.getMainLooper()).postDelayed({
-            enqueueTestWork()
-        }, 5000)*/
-
-        // Comment this out to disable periodic checking
-        if (areNotificationsEnabled()) {
-            startTournamentCheckWork()
-        } else {
-            Log.d("MainActivity", "Notifications disabled on startup, not scheduling work.")
+        lifecycleScope.launch {
+            MainDataStore.isDarkModeEnabled(applicationContext).collectLatest { isDarkMode ->
+                applyDarkMode(isDarkMode)
+            }
         }
-    }
-    private fun areNotificationsEnabled(): Boolean {
-        return getSharedPreferences("SettingsPrefs", Context.MODE_PRIVATE)
-            .getBoolean(NOTIFICATIONS_ENABLED_KEY, false)
+
+        lifecycleScope.launch {
+            MainDataStore.areNotificationsEnabled(applicationContext).collectLatest { isEnabled ->
+                if (isEnabled) {
+                    startTournamentCheckWork()
+                } else {
+                    Log.d("MainActivity", "Notifications disabled on startup, not scheduling work.")
+                }
+            }
+        }
     }
 
     fun startTournamentCheckWork() {
@@ -124,7 +124,6 @@ class MainActivity : AppCompatActivity() {
 
         WorkManager.getInstance(this).enqueue(testWorkRequest)
 
-
         Handler(Looper.getMainLooper()).postDelayed({
             enqueueTestWork()
         }, TimeUnit.SECONDS.toMillis(10))
@@ -132,16 +131,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun showMessage(message: String) {
         Toast.makeText(this, message, Toast.LENGTH_LONG).show()
-    }
-
-    private fun isDarkModeEnabled(): Boolean {
-        return sharedPreferences.getBoolean(PREF_DARK_MODE, false)
-    }
-
-    private fun saveDarkModeState(isDarkModeEnabled: Boolean) {
-        val editor = sharedPreferences.edit()
-        editor.putBoolean(PREF_DARK_MODE, isDarkModeEnabled)
-        editor.apply()
     }
 
     private fun applyDarkMode(isDarkModeEnabled: Boolean) {
@@ -159,16 +148,23 @@ class MainActivity : AppCompatActivity() {
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
         darkModeMenuItem = menu.findItem(R.id.action_dark_mode)
-        applyDarkMode(isDarkModeEnabled())
+
+        // Observe dark mode setting to update the menu icon
+        lifecycleScope.launch {
+            MainDataStore.isDarkModeEnabled(applicationContext).collectLatest { isDarkMode ->
+                applyDarkMode(isDarkMode)
+            }
+        }
         return true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.action_dark_mode -> {
-                val currentDarkModeState = isDarkModeEnabled()
-                saveDarkModeState(!currentDarkModeState)
-                applyDarkMode(!currentDarkModeState)
+                lifecycleScope.launch {
+                    val currentDarkModeState = MainDataStore.isDarkModeEnabled(applicationContext).first()
+                    MainDataStore.setDarkMode(applicationContext, !currentDarkModeState)
+                }
                 true
             }
             else -> super.onOptionsItemSelected(item)

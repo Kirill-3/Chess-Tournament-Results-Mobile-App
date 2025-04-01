@@ -1,4 +1,4 @@
-package com.example.test.ui.home
+package com.example.test.main.home
 
 import android.view.View
 import android.widget.TextView

@@ -1,10 +1,10 @@
-package com.example.test.ui.tournamentDetails
+package com.example.test.main.tournamentDetails
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
-import com.example.test.ui.notifications.Game
+import com.example.test.main.dataAndAPI.Game
 
 /**
  * Adapter class for displaying a list of games in a RecyclerView.

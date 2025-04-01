@@ -1,4 +1,4 @@
-package com.example.test.ui.notifications
+package com.example.test.main.dataAndAPI
 
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory

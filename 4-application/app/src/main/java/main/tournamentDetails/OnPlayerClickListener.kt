@@ -1,6 +1,6 @@
-package com.example.test.ui.tournamentDetails
+package com.example.test.main.tournamentDetails
 
-import com.example.test.ui.notifications.Player
+import com.example.test.main.dataAndAPI.Player
 
 /**
  * Interface for handling player click events.

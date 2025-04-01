@@ -1,11 +1,11 @@
-package com.example.test.ui.home
+package com.example.test.main.home
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
-import com.example.test.ui.notifications.TournamentInfo
+import com.example.test.main.dataAndAPI.TournamentInfo
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
