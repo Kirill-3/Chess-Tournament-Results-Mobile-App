@@ -8,7 +8,9 @@
         android:id="@+id/roundButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/round_name" />
+        android:text="@string/round_name"
+        android:drawableEnd="@drawable/ic_arrow_down"
+        android:drawablePadding="8dp"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/gamesRecyclerView"
