@@ -1,6 +1,9 @@
 **Mobile Development 2024/25 Portfolio**
 # Retrospective
 
-Student ID: `your id here`
+Student ID: `23024404`
 
-_Complete the information above and then write your 200-word Retrospective here. You can delete this line.__
+Overall, I believe my app accomplishes what I originally set out to do. I have achieved many of my original requirements from the start of the project phase, including most functional and non-functional requirements, and even some of my optional functional requirements. I think that with more time, these remaining requirements could have been ticked off.
+
+
+
