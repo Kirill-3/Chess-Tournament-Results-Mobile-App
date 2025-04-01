@@ -6,6 +6,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
 import com.example.test.ui.notifications.TourActive
 
+/**
+ * ViewHolder class for displaying tournament details within a RecyclerView.
+ * Holds references to UI components and binds tournament data to the views.
+ **/
 class TournamentDetailsViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
     val tournamentNameTextView: TextView = itemView.findViewById(R.id.tournamentNameTextView)
     val lastUpdatedTextView: TextView = itemView.findViewById(R.id.lastUpdatedTextView)

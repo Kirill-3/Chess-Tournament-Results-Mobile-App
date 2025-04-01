@@ -1,5 +1,6 @@
 package com.example.test.ui.tournamentDetails
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,13 +13,23 @@ import com.example.test.ui.notifications.Game
 import com.example.test.ui.notifications.RoundInfo
 import com.example.test.ui.notifications.TourActive
 
+/**
+ * Adapter for displaying rounds in a tournament along with game details.
+ *
+ * @param roundList List of tournament rounds.
+ * @param listener Click listener for round selections.
+ * @param gameMap Mapping of round IDs to their corresponding games.
+ * @param tour The tournament details.
+ * @param sendTextView Function to update the last updated TextView.
+ * @param playerClickListener Click listener for player selections.
+ **/
 class RoundAdapter(
     private var roundList: List<RoundInfo>,
     private val listener: OnRoundClickListener,
     private val gameMap: Map<String, List<Game>>,
     private var tour: TourActive?,
     private val sendTextView: (TextView) -> Unit,
-    private val playerClickListener: OnPlayerClickListener
+    private val playerClickListener: OnPlayerClickListener,
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
@@ -65,6 +76,8 @@ class RoundAdapter(
                 val roundViewHolder = holder as RoundViewHolder
                 val currentRound = roundList[position - 1]
                 roundViewHolder.roundButton.text = currentRound.name
+
+                val games = gameMap[currentRound.id] ?: emptyList()
 
                 val gameAdapter = GameAdapter(gameMap[currentRound.id] ?: emptyList(), playerClickListener)
                 roundViewHolder.gamesRecyclerView.apply {

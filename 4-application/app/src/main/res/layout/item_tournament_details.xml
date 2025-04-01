@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="4dp"
         android:gravity="center_horizontal"
-        android:text="Tournament Name"
+        android:text="@string/tournament_name"
         android:textSize="20sp"
         android:textStyle="bold" />
 
@@ -29,23 +29,23 @@
         android:id="@+id/tournamentWebsiteTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Website: " />
+        android:text="@string/website" />
 
     <TextView
         android:id="@+id/tournamentLocationTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Location: " />
+        android:text="@string/location" />
 
     <TextView
         android:id="@+id/tournamentTimeControlTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Time Control: " />
+        android:text="@string/time_control" />
 
     <TextView
         android:id="@+id/tournamentFormatTextView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Format: " />
+        android:text="@string/format" />
 </LinearLayout>

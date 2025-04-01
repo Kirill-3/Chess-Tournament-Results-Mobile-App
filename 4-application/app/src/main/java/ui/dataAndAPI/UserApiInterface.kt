@@ -1,13 +1,15 @@
 package com.example.test.ui.notifications
 
-import com.example.test.ui.notifications.BroadcastTop
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Path
 
+/**
+ * Retrofit interface defining API endpoints for fetching tournament and game data from Lichess.
+ **/
 interface UserApiInterface {
     @GET("broadcast/top")
-    suspend fun getUserData() : Response<BroadcastTop>
+    suspend fun getTournaments() : Response<BroadcastTop>
 
     @GET("broadcast/{tournamentId}")
     suspend fun getTournamentData(@Path("tournamentId") tournamentId: String) :

@@ -7,6 +7,16 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
 import com.example.test.ui.notifications.TournamentInfo
 
+/**
+ * ViewHolder for displaying tournament information in the RecyclerView.
+ *
+ * This ViewHolder binds tournament details such as name, location, and dates.
+ * It also sets up an item click listener to handle user interactions.
+ *
+ * @param view The view associated with the ViewHolder.
+ * @param listener The click listener for handling tournament item clicks.
+ * @param adapter The adapter managing the RecyclerView data.
+ **/
 class ItemViewHolder(
     view: View,
     private val listener: HomeAdapter.OnItemClickListener,

@@ -3,13 +3,10 @@ package com.example.test.ui.home
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.Service
 import android.content.Context
-import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Build
-import android.os.IBinder
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
@@ -23,6 +20,15 @@ import com.example.test.ui.notifications.TournamentInfo
 import com.example.test.ui.notifications.UserApiInterface
 import kotlinx.coroutines.*
 
+/**
+ * Background worker for checking new tournaments.
+ *
+ * This worker runs periodically to fetch the latest tournament data from the API.
+ * If a new tournament is detected, it sends a notification to the user.
+ *
+ * @param appContext The application context.
+ * @param workerParams Parameters required for worker execution.
+ **/
 class TournamentCheckWorker(appContext: Context, workerParams: WorkerParameters) :
     CoroutineWorker(appContext, workerParams) {
 
@@ -43,7 +49,7 @@ class TournamentCheckWorker(appContext: Context, workerParams: WorkerParameters)
 
         delay(2000)
 
-        // For debugging:
+        // For testing functionality:
         val fakeTournament = TournamentInfo(
             id = "test_tournament_a3",
             name = "Test Tournament",
@@ -58,12 +64,12 @@ class TournamentCheckWorker(appContext: Context, workerParams: WorkerParameters)
 
         return try {
             val apiService = GetRetrofitObject.getInstance().create(UserApiInterface::class.java)
-            val result = apiService.getUserData()
+            val result = apiService.getTournaments()
             if (result.isSuccessful && result.body() != null) {
                 val broadcastTop: BroadcastTop = result.body()!!
 
 
-                val activeTournaments = broadcastTop.active?.map { it ->
+                val activeTournaments = broadcastTop.active?.map {
                     val tour = it.tour
                     TournamentInfo(
                         id = tour.id,
@@ -121,7 +127,7 @@ class TournamentCheckWorker(appContext: Context, workerParams: WorkerParameters)
         createNotificationChannel()
 
         val builder = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(R.drawable.ic_launcher_round)
             .setContentTitle("New Tournament!")
             .setContentText("${tournament.name} is starting soon!")
             .setPriority(NotificationCompat.PRIORITY_HIGH)

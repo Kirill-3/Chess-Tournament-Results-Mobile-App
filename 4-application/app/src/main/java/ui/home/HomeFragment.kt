@@ -1,9 +1,6 @@
 package com.example.test.ui.home
 
 import android.Manifest
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -14,9 +11,6 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.SearchView
-import androidx.core.app.ActivityCompat
-import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -35,6 +29,16 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+
+/**
+ * Fragment responsible for displaying a list of active tournaments.
+ *
+ * This fragment includes:
+ * - A RecyclerView with a list of tournaments
+ * - A SwipeRefreshLayout for refreshing the data
+ * - A SearchView for filtering tournaments
+ * - Notification permission handling
+ **/
 class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
 
     private var _binding: FragmentHomeBinding? = null
@@ -64,7 +68,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
         }
         viewManager = LinearLayoutManager(requireContext())
 
-        viewAdapter = HomeAdapter(originalTournamentList, mutableListOf<Any>(), this, ::sendTextView)
+        viewAdapter = HomeAdapter(originalTournamentList, mutableListOf(), this, ::sendTextView)
 
         recyclerView.apply {
             layoutManager = viewManager
@@ -117,7 +121,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
 
         lifecycleScope.launch {
             try {
-                val result = userApi.getUserData()
+                val result = userApi.getTournaments()
                 if (result.isSuccessful && result.body() != null) {
                     val broadcastTop: BroadcastTop = result.body()!!
 

@@ -13,6 +13,10 @@ import com.example.mob_dev_portfolio.databinding.FragmentSettingsBinding
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.example.test.MainActivity
 
+/**
+ * Fragment that handles user settings, including notification preferences such as enabling/disabling
+ * notifications, sound, and vibration settings.
+ **/
 class SettingsFragment : Fragment() {
 
     private var _binding: FragmentSettingsBinding? = null
@@ -22,7 +26,6 @@ class SettingsFragment : Fragment() {
     private val NOTIFICATIONS_ENABLED_KEY = "notifications_enabled"
     private val TOURNAMENT_CHECK_WORK_NAME = "tournament_check_work"
 
-    private val THEME_KEY = "app_theme"
 
     private val SOUND_KEY = "notification_sound_enabled"
     private val VIBRATION_KEY = "notification_vibration_enabled"

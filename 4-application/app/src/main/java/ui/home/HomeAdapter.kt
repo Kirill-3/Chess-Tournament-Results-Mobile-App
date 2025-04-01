@@ -1,18 +1,25 @@
 package com.example.test.ui.home
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
 import com.example.test.ui.notifications.TournamentInfo
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import java.util.Locale.filter
 
+/**
+ * Adapter for displaying a list of tournaments in a RecyclerView.
+ *
+ * This adapter supports filtering, headers, and click handling for tournament items.
+ *
+ * @property originalDataSet The original list of tournaments before filtering.
+ * @property filteredDataSet The filtered list of tournaments.
+ * @property listener The click listener for handling item selections.
+ * @property updateLastUpdatedTextView A function to update the last updated timestamp in the header.
+ */
 class HomeAdapter(
     private var originalDataSet: List<TournamentInfo>,
     private var filteredDataSet: List<Any>,

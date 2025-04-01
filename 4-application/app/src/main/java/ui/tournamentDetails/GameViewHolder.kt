@@ -6,6 +6,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
 import com.example.test.ui.notifications.Player
 
+/**
+ * ViewHolder class for displaying individual game items in a RecyclerView.
+ *
+ * @param itemView The view representing a single item in the list.
+ * @param listener The listener for handling player click events.
+ **/
 class GameViewHolder(itemView: View, private val listener: OnPlayerClickListener) :
     RecyclerView.ViewHolder(itemView) {
     val gameNameTextView: TextView = itemView.findViewById(R.id.gameNameTextView)

@@ -7,6 +7,9 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.mob_dev_portfolio.R
 import com.example.test.ui.notifications.Player
 
+/**
+ * Activity that displays detailed information about a chess player.
+ **/
 class PlayerDetailsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {

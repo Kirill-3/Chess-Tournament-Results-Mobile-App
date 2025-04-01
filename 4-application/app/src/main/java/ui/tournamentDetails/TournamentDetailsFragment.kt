@@ -27,13 +27,16 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+/**
+ * Fragment that displays the details of a tournament, including rounds and games.
+ * Allows users to refresh data and navigate between rounds and player details.
+ */
 class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener, OnPlayerClickListener {
 
     private var _binding: FragmentTournamentDetailBinding? = null
     private val binding get() = _binding!!
     private val args: TournamentDetailsFragmentArgs by navArgs()
     private lateinit var roundAdapter: RoundAdapter
-    private lateinit var gameAdapter: GameAdapter
     private var roundList: List<RoundInfo> = emptyList()
     private val gameMap = mutableMapOf<String, List<Game>>()
     private lateinit var swipeRefreshLayout: SwipeRefreshLayout
@@ -91,7 +94,7 @@ class TournamentDetailsFragment : Fragment(), RoundAdapter.OnRoundClickListener,
     private fun loadTournamentDetails(tournamentId: String) {
         val userApi = GetRetrofitObject.getInstance().create(UserApiInterface::class.java)
         lifecycleScope.launch {
-            val topResult = userApi.getUserData()
+            val topResult = userApi.getTournaments()
             val top = topResult.body()
 
             if (top != null) {

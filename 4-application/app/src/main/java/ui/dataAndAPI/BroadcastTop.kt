@@ -53,8 +53,6 @@ data class TournamentInfo(
     val location: String
 )
 
-// past object of the response
-
 data class Past(
     val currentPage: Int,
     val maxPerPage: Int,
@@ -79,7 +77,7 @@ data class TourPast(
     val tier: Int,
     val dates: List<Long>,
     val image: String,
-    val teamTable: Boolean? // Optional field
+    val teamTable: Boolean?
 )
 
 data class InfoPast(

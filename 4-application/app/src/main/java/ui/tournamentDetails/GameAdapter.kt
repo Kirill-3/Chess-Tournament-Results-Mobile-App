@@ -6,6 +6,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
 import com.example.test.ui.notifications.Game
 
+/**
+ * Adapter class for displaying a list of games in a RecyclerView.
+ *
+ * @property gameList The list of games to display.
+ * @property listener The listener for handling player click events.
+ **/
 class GameAdapter(
     private var gameList: List<Game>,
     private val listener: OnPlayerClickListener
@@ -33,10 +39,5 @@ class GameAdapter(
 
     override fun getItemCount(): Int {
         return gameList.size
-    }
-
-    fun updateData(newGames: List<Game>) {
-        gameList = newGames
-        notifyDataSetChanged()
     }
 }

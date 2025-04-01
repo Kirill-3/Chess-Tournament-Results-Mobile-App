@@ -20,7 +20,7 @@
             android:id="@+id/item_text_view_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Tournament Name"
+            android:text="@string/tournament_name"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -29,7 +29,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Tournament Dates"
+            android:text="@string/tournament_dates"
             android:textSize="16sp" />
 
         <TextView
@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Tournament Dates"
+            android:text="@string/tournament_dates"
             android:textSize="14sp" />
 
     </LinearLayout>
