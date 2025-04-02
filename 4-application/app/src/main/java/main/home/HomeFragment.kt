@@ -109,9 +109,9 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
             ActivityResultContracts.RequestPermission(),
         ) { isGranted: Boolean ->
             if (isGranted) {
-                Log.d("HomeFragment", "Notifications permission granted (in fragment - informational)")
+                Log.d("HomeFragment", "Notifications permission granted")
             } else {
-                Log.d("HomeFragment", "Notifications permission denied (in fragment - informational)")
+                Log.d("HomeFragment", "Notifications permission denied")
             }
         }
 
@@ -127,7 +127,11 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener {
 
                     val activeTournaments = broadcastTop.active?.map {
                         val tour = it.tour
-                        TournamentInfo(tour.id, tour.name, tour.dates, tour.info.location ?: "Not Available")
+                        TournamentInfo(
+                            tour.id ?: "Not Available",
+                            tour.name ?: "Not Available",
+                            tour.dates ?: emptyList(),
+                            tour.info.location ?: "Not Available")
                     } ?: emptyList()
                     originalTournamentList = activeTournaments.toMutableList()
                     viewAdapter.updateData(activeTournaments)

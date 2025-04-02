@@ -57,7 +57,6 @@ class SettingsFragment : Fragment() {
             }
         }
 
-        // Handle switch changes
         notificationsSwitch.setOnCheckedChangeListener { _, isChecked ->
             lifecycleScope.launch {
                 SettingsDataStore.setNotificationsEnabled(context, isChecked)

@@ -39,7 +39,7 @@
     </fragment>
     <fragment
         android:id="@+id/playerFragment"
-        android:name="com.example.test.ui.PlayerFragment"
+        android:name="com.example.test.main.PlayerFragment"
         android:label="PlayerFragment"
         tools:layout="@layout/fragment_player">
         <argument

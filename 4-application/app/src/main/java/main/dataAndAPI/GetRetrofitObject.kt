@@ -10,7 +10,7 @@ import retrofit2.converter.gson.GsonConverterFactory
  * for making API requests to the Lichess API.
  **/
 object GetRetrofitObject {
-    val baseUrl = "https://lichess.org/api/"
+    const val baseUrl = "https://lichess.org/api/"
 
     fun getInstance(): Retrofit {
         return Retrofit.Builder().baseUrl(baseUrl)

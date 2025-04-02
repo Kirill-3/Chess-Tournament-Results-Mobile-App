@@ -30,9 +30,9 @@ class PlayerDetailsActivity : AppCompatActivity() {
         val playerTitleTextView = findViewById<TextView>(R.id.playerTitleTextView)
 
         if (player != null) {
-            playerNameTextView.text = player.name
-            playerFideRatingTextView.text = "FIDE Rating: ${player.rating}"
-            playerFederationTextView.text = "Federation: ${player.fed}"
+            playerNameTextView.text = player.name ?: "Unknown"
+            playerFideRatingTextView.text = "FIDE Rating: ${player.rating ?: "Unknown"}"
+            playerFederationTextView.text = "Federation: ${player.fed ?: "Unknown" }"
             playerTitleTextView.text = "Title: ${player.title ?: "Untitled"}"
         }
     }

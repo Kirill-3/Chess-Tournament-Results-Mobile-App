@@ -149,7 +149,6 @@ class MainActivity : AppCompatActivity() {
         menuInflater.inflate(R.menu.menu_main, menu)
         darkModeMenuItem = menu.findItem(R.id.action_dark_mode)
 
-        // Observe dark mode setting to update the menu icon
         lifecycleScope.launch {
             MainDataStore.isDarkModeEnabled(applicationContext).collectLatest { isDarkMode ->
                 applyDarkMode(isDarkMode)

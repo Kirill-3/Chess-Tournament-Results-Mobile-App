@@ -36,10 +36,4 @@ object MainDataStore {
             preferences[NOTIFICATIONS_ENABLED_KEY] ?: false
         }
     }
-
-    suspend fun setNotificationsEnabled(context: Context, enabled: Boolean) {
-        context.dataStore.edit { preferences ->
-            preferences[NOTIFICATIONS_ENABLED_KEY] = enabled
-        }
-    }
 }

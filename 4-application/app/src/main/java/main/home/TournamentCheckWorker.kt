@@ -52,9 +52,9 @@ class TournamentCheckWorker(appContext: Context, workerParams: WorkerParameters)
                 val broadcastTop: BroadcastTop = result.body()!!
                 val activeTournaments = broadcastTop.active?.map {
                     TournamentInfo(
-                        id = it.tour.id,
-                        name = it.tour.name,
-                        dates = it.tour.dates,
+                        id = it.tour.id ?: "Not Available",
+                        name = it.tour.name ?: "Not Available",
+                        dates = it.tour.dates ?: emptyList(),
                         location = it.tour.info.location ?: "Not Available"
                     )
                 } ?: emptyList()
