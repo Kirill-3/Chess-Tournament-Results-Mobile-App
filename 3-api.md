@@ -13,7 +13,7 @@ I implement a _BottomNavigationView_ to facilitate seamless navigation between b
 
 # Data Storage
 
-For persistent settings (namely dark mode and notification preferences), I utilise _Preferences DataStore_, which is a modern storage solution recommended to be used instead of _SharedPreferences_. _DataStore_ is optimised for small, simple datasets, such as those that will be found within my app.
+For persistent settings (namely dark mode and notification preferences), I utilise _Preferences DataStore_, which is a modern storage solution recommended to be used instead of _SharedPreferences_. _Preferences DataStore_ is optimised for small, simple datasets, such as those that will be found within my app.
 
 # Network
 
