@@ -32,7 +32,7 @@ Student ID: `23024404`
 
 # Non-Functional Requirements
 
-1. Scalability - The app should be able to handle an increasing number of tournaments and player profiles over time. About 10-15 major global tournaments occur each year, with 8-20 players each, so we probably want the app to be able to handle as many as 30 tournaments and a couple of hundred player profiles.
+1. Scalability - The app should be able to handle an increasing number of tournaments and player profiles over time. About 20-30 major tournaments occur each month, with 8-20 players each, so we probably want the app to be able to handle as many as 35 tournaments at once and several hundred player profiles.
 
 2. Reliability - Tournament results and player information should be updated in as close to real-time as possible - within 15 seconds of availability from the API.
 
@@ -55,7 +55,7 @@ Student ID: `23024404`
 # Optional Functional Requirements (If there is sufficient time)
 
 1. The app could allow users to replay games on a chessboard where the moves are displayed in sequence as they happend in the game.
-    a. External library needed (Chessboard.js)?
+    a. External library needed?
 
 2. Users should be able to track ongoing games - the app should send a notification when a tracked game concludes, with the notification informing the user of the result.
     a. Users should be able to customise notification preferences e.g. through a settings page.
