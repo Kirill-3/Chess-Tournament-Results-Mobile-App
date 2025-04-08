@@ -19,6 +19,9 @@ import kotlinx.coroutines.launch
 /**
  * Fragment that handles user settings, including notification preferences such as enabling/disabling
  * notifications, sound, and vibration settings.
+ *
+ * https://developer.android.com/develop/ui/views/components/settings
+ *
  **/
 class SettingsFragment : Fragment() {
 

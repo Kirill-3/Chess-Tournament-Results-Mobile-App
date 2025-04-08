@@ -39,6 +39,11 @@ import java.util.concurrent.TimeUnit
  * - Uses Jetpack Navigation for fragment transitions.
  * - Utilizes Jetpack DataStore for persisting user settings.
  * - Implements WorkManager to schedule periodic background tasks.
+ *
+ * https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started
+ *
+ * https://developer.android.com/develop/background-work/background-tasks/broadcasts
+ *
  **/
 class MainActivity : AppCompatActivity() {
 

@@ -19,7 +19,7 @@ import java.util.Locale
  * @property filteredDataSet The filtered list of tournaments.
  * @property listener The click listener for handling item selections.
  * @property updateLastUpdatedTextView A function to update the last updated timestamp in the header.
- */
+ **/
 class HomeAdapter(
     private var originalDataSet: List<TournamentInfo>,
     private var filteredDataSet: List<Any>,

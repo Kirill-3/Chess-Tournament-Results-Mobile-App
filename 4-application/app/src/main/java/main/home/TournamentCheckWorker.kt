@@ -25,6 +25,8 @@ import kotlinx.coroutines.*
  * This worker runs periodically to fetch the latest tournament data from the API.
  * If a new tournament is detected, it sends a notification to the user.
  *
+ * https://developer.android.com/develop/ui/views/notifications/build-notification
+ *
  * @param appContext The application context.
  * @param workerParams Parameters required for worker execution.
  **/
